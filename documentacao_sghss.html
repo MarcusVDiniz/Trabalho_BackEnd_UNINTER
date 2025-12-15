@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGHSS - Sistema de Gestão Hospitalar e de Serviços de Saúde - Documentação Completa</title>
+    <style>
+        /* ======================================
+           FORMATAÇÃO ABNT
+           ====================================== */
+        
+        @page {
+            size: A4;
+            margin: 3cm 2cm 2cm 3cm; /* superior, direita, inferior, esquerda */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            color: #000;
+            background: #fff;
+            text-align: justify;
+            padding: 3cm 2cm 2cm 3cm;
+        }
+        
+        /* Parágrafo */
+        p {
+            text-indent: 1.25cm;
+            margin-bottom: 1em;
+            text-align: justify;
+        }
+        
+        /* Títulos */
+        h1 {
+            font-size: 14pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 2em;
+            margin-bottom: 1em;
+            text-align: left;
+            page-break-after: avoid;
+        }
+        
+        h2 {
+            font-size: 13pt;
+            font-weight: bold;
+            margin-top: 1.5em;
+            margin-bottom: 1em;
+            text-align: left;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 1.2em;
+            margin-bottom: 0.8em;
+            text-align: left;
+            page-break-after: avoid;
+        }
+        
+        h4 {
+            font-size: 12pt;
+            font-weight: bold;
+            font-style: italic;
+            margin-top: 1em;
+            margin-bottom: 0.5em;
+            text-align: left;
+        }
+        
+        /* Capa */
+        .capa {
+            text-align: center;
+            page-break-after: always;
+            padding-top: 5cm;
+        }
+        
+        .capa .instituicao {
+            font-size: 14pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10cm;
+        }
+        
+        .capa .titulo {
+            font-size: 16pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0.5em;
+        }
+        
+        .capa .subtitulo {
+            font-size: 14pt;
+            margin-bottom: 8cm;
+        }
+        
+        .capa .autor {
+            font-size: 12pt;
+            margin-bottom: 0.5em;
+        }
+        
+        .capa .local-ano {
+            font-size: 12pt;
+            margin-top: 1em;
+        }
+        
+        /* Resumo */
+        .resumo {
+            page-break-before: always;
+            margin-bottom: 2em;
+        }
+        
+        .resumo h1 {
+            text-align: center;
+            margin-bottom: 1em;
+        }
+        
+        .resumo p {
+            text-indent: 0;
+            margin-bottom: 1em;
+        }
+        
+        .palavras-chave {
+            margin-top: 1em;
+            text-indent: 0;
+        }
+        
+        .palavras-chave strong {
+            font-weight: bold;
+        }
+        
+        /* Sumário */
+        .sumario {
+            page-break-before: always;
+            margin-bottom: 2em;
+        }
+        
+        .sumario h1 {
+            text-align: center;
+            margin-bottom: 1.5em;
+        }
+        
+        .sumario ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .sumario li {
+            margin-bottom: 0.5em;
+            text-indent: 0;
+        }
+        
+        .sumario .nivel1 {
+            font-weight: bold;
+            margin-top: 1em;
+        }
+        
+        .sumario .nivel2 {
+            padding-left: 1.25cm;
+        }
+        
+        .sumario .nivel3 {
+            padding-left: 2.5cm;
+        }
+        
+        /* Listas */
+        ul, ol {
+            margin-left: 2cm;
+            margin-bottom: 1em;
+        }
+        
+        li {
+            margin-bottom: 0.5em;
+        }
+        
+        /* Tabelas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1em 0;
+            font-size: 10pt;
+            page-break-inside: avoid;
+        }
+        
+        table caption {
+            caption-side: top;
+            font-weight: bold;
+            text-align: left;
+            margin-bottom: 0.5em;
+            font-size: 10pt;
+        }
+        
+        th {
+            background-color: #f0f0f0;
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        /* Código */
+        pre {
+            background-color: #f5f5f5;
+            border: 1px solid #ccc;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+            overflow-x: auto;
+            margin: 1em 0;
+            page-break-inside: avoid;
+        }
+        
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 10pt;
+            background-color: #f5f5f5;
+            padding: 2px 4px;
+        }
+        
+        /* Imagens */
+        .figura {
+            text-align: center;
+            margin: 1.5em 0;
+            page-break-inside: avoid;
+        }
+        
+        .figura img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+        }
+        
+        .figura figcaption {
+            font-size: 10pt;
+            margin-top: 0.5em;
+            font-weight: bold;
+        }
+        
+        /* Referências */
+        .referencias {
+            page-break-before: always;
+        }
+        
+        .referencias h1 {
+            text-align: center;
+            margin-bottom: 1.5em;
+        }
+        
+        .referencias p {
+            text-indent: 0;
+            margin-bottom: 1em;
+            margin-left: 1.25cm;
+            text-indent: -1.25cm;
+        }
+        
+        /* Quebras de página */
+        .page-break {
+            page-break-before: always;
+        }
+        
+        /* Destaque */
+        .destaque {
+            background-color: #ffffcc;
+            padding: 10px;
+            border-left: 4px solid #ffcc00;
+            margin: 1em 0;
+        }
+        
+        /* Numeração de páginas - só aparece na impressão */
+        @media print {
+            body {
+                counter-reset: page;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+            
+            .capa {
+                counter-reset: none;
+            }
+        }
+        
+        /* Espaçamento específico para elementos */
+        .no-indent {
+            text-indent: 0 !important;
+        }
+        
+        /* Alinhamento específico */
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-left {
+            text-align: left;
+        }
+        
+        /* API Endpoints */
+        .endpoint {
+            background-color: #f9f9f9;
+            border-left: 4px solid #007bff;
+            padding: 10px;
+            margin: 1em 0;
+            page-break-inside: avoid;
+        }
+        
+        .endpoint .metodo {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 10pt;
+            color: #fff;
+            margin-right: 10px;
+        }
+        
+        .metodo.get { background-color: #28a745; }
+        .metodo.post { background-color: #007bff; }
+        .metodo.put { background-color: #ffc107; color: #000; }
+        .metodo.delete { background-color: #dc3545; }
+        
+        .endpoint .url {
+            font-family: 'Courier New', monospace;
+            font-size: 10pt;
+            font-weight: bold;
+        }
+        
+        .endpoint .descricao {
+            margin-top: 0.5em;
+            font-size: 10pt;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         CAPA
+         ============================================ -->
+    <div class="capa">
+        <div class="instituicao">
+            CENTRO UNIVERSITÁRIO INTERNACIONAL UNINTER<br>
+            CURSO DE ANÁLISE E DESENVOLVIMENTO DE SISTEMAS
+        </div>
+        
+        <div class="titulo">
+            SISTEMA DE GESTÃO HOSPITALAR E DE SERVIÇOS DE SAÚDE (SGHSS)<br>
+            BACKEND
+        </div>
+        
+        <div class="subtitulo">
+            Trabalho de Desenvolvimento de Sistemas
+        </div>
+        
+        <div class="autor">
+            Rafael Santos Oliveira
+        </div>
+        
+        <div class="local-ano">
+            CURITIBA<br>
+            2025
+        </div>
+    </div>
+
+    <!-- ============================================
+         RESUMO
+         ============================================ -->
+    <div class="resumo">
+        <h1>RESUMO</h1>
+        
+        <p class="no-indent">
+            Este trabalho apresenta o desenvolvimento do backend do Sistema de Gestão Hospitalar e de Serviços de Saúde (SGHSS), 
+            uma aplicação web completa desenvolvida para a instituição VidaPlus, que administra múltiplas unidades de saúde incluindo 
+            hospitais, clínicas, laboratórios e equipes de home care. O sistema foi projetado para centralizar e integrar processos 
+            críticos como cadastro e atendimento de pacientes, gestão de profissionais de saúde, agendamento de consultas presenciais 
+            e por telemedicina, gerenciamento de prontuários eletrônicos, prescrições médicas digitais, solicitação e controle de exames, 
+            administração hospitalar e geração de relatórios gerenciais. A arquitetura do sistema foi desenvolvida utilizando Node.js 
+            com Express.js no backend, MySQL como sistema gerenciador de banco de dados, e autenticação baseada em tokens JWT (JSON Web Tokens). 
+            O projeto implementa rigorosos controles de segurança incluindo criptografia de senhas com bcrypt, proteção contra ataques 
+            SQL Injection através de prepared statements, controle de acesso baseado em perfis de usuário (paciente, profissional, 
+            administrador e secretaria), e conformidade com a Lei Geral de Proteção de Dados (LGPD) através de funcionalidades de 
+            acesso, correção e exclusão de dados pessoais. O banco de dados foi modelado com 16 tabelas inter-relacionadas que garantem 
+            integridade referencial e rastreabilidade completa através de logs de auditoria imutáveis. Os testes realizados demonstraram 
+            que o sistema atende todos os requisitos funcionais e não-funcionais especificados, provendo uma solução robusta, escalável 
+            e segura para a gestão integrada de serviços de saúde.
+        </p>
+        
+        <p class="palavras-chave">
+            <strong>Palavras-chave:</strong> Sistema Hospitalar. Gestão de Saúde. Backend. Node.js. API REST. Telemedicina. 
+            LGPD. Prontuário Eletrônico. Segurança da Informação.
+        </p>
+    </div>
+
+    <!-- ============================================
+         SUMÁRIO
+         ============================================ -->
+    <div class="sumario">
+        <h1>SUMÁRIO</h1>
+        
+        <ul>
+            <li class="nivel1">1 INTRODUÇÃO</li>
+            <li class="nivel2">1.1 CONTEXTO DO PROJETO</li>
+            <li class="nivel2">1.2 OBJETIVOS</li>
+            <li class="nivel2">1.3 JUSTIFICATIVA</li>
+            <li class="nivel2">1.4 ESTRUTURA DO DOCUMENTO</li>
+            
+            <li class="nivel1">2 MODELAGEM DO BANCO DE DADOS</li>
+            <li class="nivel2">2.1 VISÃO GERAL</li>
+            <li class="nivel2">2.2 DESCRIÇÃO DAS TABELAS</li>
+            <li class="nivel2">2.3 DIAGRAMA ENTIDADE-RELACIONAMENTO</li>
+            <li class="nivel2">2.4 RELACIONAMENTOS</li>
+            <li class="nivel2">2.5 CONSTRAINTS E ÍNDICES</li>
+            
+            <li class="nivel1">3 ARQUITETURA DO SISTEMA</li>
+            <li class="nivel2">3.1 TECNOLOGIAS UTILIZADAS</li>
+            <li class="nivel2">3.2 ESTRUTURA DE PASTAS</li>
+            <li class="nivel2">3.3 PADRÕES ARQUITETURAIS ADOTADOS</li>
+            <li class="nivel2">3.4 FLUXO DE REQUISIÇÕES</li>
+            
+            <li class="nivel1">4 DOCUMENTAÇÃO DA API</li>
+            <li class="nivel2">4.1 CONVENÇÕES E PADRÕES</li>
+            <li class="nivel2">4.2 MÓDULO DE AUTENTICAÇÃO</li>
+            <li class="nivel2">4.3 MÓDULO DE PACIENTES</li>
+            <li class="nivel2">4.4 MÓDULO DE PROFISSIONAIS</li>
+            <li class="nivel2">4.5 MÓDULO DE CONSULTAS</li>
+            <li class="nivel2">4.6 MÓDULO DE PRONTUÁRIOS</li>
+            <li class="nivel2">4.7 MÓDULO DE PRESCRIÇÕES</li>
+            <li class="nivel2">4.8 MÓDULO DE EXAMES</li>
+            <li class="nivel2">4.9 MÓDULOS AUXILIARES</li>
+            <li class="nivel2">4.10 MÓDULO DE RELATÓRIOS</li>
+            <li class="nivel2">4.11 MÓDULO LGPD</li>
+            <li class="nivel2">4.12 MÓDULO DE LOGS</li>
+            
+            <li class="nivel1">5 REGRAS DE NEGÓCIO</li>
+            <li class="nivel2">5.1 CADASTRO E VALIDAÇÕES</li>
+            <li class="nivel2">5.2 AGENDAMENTO</li>
+            <li class="nivel2">5.3 CONTROLE DE ACESSO</li>
+            <li class="nivel2">5.4 PRONTUÁRIOS E PRESCRIÇÕES</li>
+            
+            <li class="nivel1">6 SEGURANÇA E LGPD</li>
+            <li class="nivel2">6.1 AUTENTICAÇÃO JWT</li>
+            <li class="nivel2">6.2 CRIPTOGRAFIA</li>
+            <li class="nivel2">6.3 CONTROLE DE ACESSO</li>
+            <li class="nivel2">6.4 CONFORMIDADE LGPD</li>
+            <li class="nivel2">6.5 LOGS DE AUDITORIA</li>
+            
+            <li class="nivel1">7 INSTRUÇÕES DE INSTALAÇÃO E EXECUÇÃO</li>
+            <li class="nivel2">7.1 PRÉ-REQUISITOS</li>
+            <li class="nivel2">7.2 CONFIGURAÇÃO DO AMBIENTE</li>
+            <li class="nivel2">7.3 INSTALAÇÃO DE DEPENDÊNCIAS</li>
+            <li class="nivel2">7.4 CONFIGURAÇÃO DO BANCO DE DADOS</li>
+            <li class="nivel2">7.5 EXECUÇÃO DO SERVIDOR</li>
+            
+            <li class="nivel1">8 TESTES E VALIDAÇÃO</li>
+            <li class="nivel2">8.1 FERRAMENTAS DE TESTE</li>
+            <li class="nivel2">8.2 USUÁRIOS DE TESTE</li>
+            <li class="nivel2">8.3 EXEMPLOS DE REQUISIÇÕES</li>
+            
+            <li class="nivel1">9 CONCLUSÃO</li>
+            
+            <li class="nivel1">REFERÊNCIAS</li>
+        </ul>
+    </div>
+
+    <!-- ============================================
+         1. INTRODUÇÃO
+         ============================================ -->
+    <div class="page-break">
+        <h1>1 INTRODUÇÃO</h1>
+        
+        <h2>1.1 CONTEXTO DO PROJETO</h2>
+        
+        <p>
+            A transformação digital na área da saúde tem se mostrado essencial para otimização de processos, melhoria na qualidade 
+            do atendimento e garantia da segurança das informações dos pacientes. Neste contexto, a instituição VidaPlus, que administra 
+            múltiplas unidades de saúde incluindo hospitais, clínicas de bairro, laboratórios e equipes de home care, identificou a 
+            necessidade de um sistema centralizado e integrado para gerenciamento de suas operações.
+        </p>
+        
+        <p>
+            Atualmente, muitas instituições de saúde ainda utilizam sistemas fragmentados ou processos manuais que dificultam o 
+            compartilhamento de informações entre diferentes unidades, aumentam o risco de erros médicos, comprometem a segurança 
+            dos dados dos pacientes e dificultam a geração de relatórios gerenciais para tomada de decisão. A falta de integração 
+            entre sistemas também impacta negativamente a experiência do paciente, que muitas vezes precisa repetir informações 
+            e exames em diferentes unidades da mesma instituição.
+        </p>
+        
+        <p>
+            O Sistema de Gestão Hospitalar e de Serviços de Saúde (SGHSS) foi desenvolvido para atender essa demanda, proporcionando 
+            uma solução tecnológica moderna, segura e escalável que centraliza todas as operações da instituição VidaPlus em uma 
+            única plataforma integrada.
+        </p>
+        
+        <h2>1.2 OBJETIVOS</h2>
+        
+        <h3>1.2.1 Objetivo Geral</h3>
+        
+        <p>
+            Desenvolver um sistema de gestão hospitalar backend robusto e escalável que centralize e integre os processos de 
+            atendimento, gestão administrativa e controle de informações clínicas da instituição VidaPlus, garantindo segurança, 
+            conformidade legal e facilidade de uso.
+        </p>
+        
+        <h3>1.2.2 Objetivos Específicos</h3>
+        
+        <ul>
+            <li>Implementar um sistema de autenticação seguro baseado em JWT (JSON Web Tokens) com controle de acesso baseado em perfis de usuário;</li>
+            <li>Desenvolver módulos completos para cadastro e gerenciamento de pacientes, profissionais de saúde, consultas, prontuários eletrônicos, prescrições médicas e exames;</li>
+            <li>Criar uma API RESTful bem documentada com endpoints organizados por funcionalidade, facilitando futuras integrações;</li>
+            <li>Modelar e implementar um banco de dados relacional otimizado com 16 tabelas inter-relacionadas garantindo integridade referencial;</li>
+            <li>Implementar funcionalidades de agendamento de consultas presenciais e por telemedicina com controle de disponibilidade de profissionais;</li>
+            <li>Garantir conformidade com a Lei Geral de Proteção de Dados (LGPD) através de funcionalidades específicas de acesso, correção e exclusão de dados pessoais;</li>
+            <li>Desenvolver um sistema robusto de logs de auditoria para rastreabilidade completa de todas as ações críticas no sistema;</li>
+            <li>Implementar controles de segurança incluindo criptografia de senhas, proteção contra ataques comuns e validação rigorosa de dados de entrada.</li>
+        </ul>
+        
+        <h2>1.3 JUSTIFICATIVA</h2>
+        
+        <p>
+            A escolha pelo desenvolvimento de um sistema próprio de gestão hospitalar se justifica por diversos fatores estratégicos 
+            e operacionais. Primeiramente, sistemas comerciais disponíveis no mercado muitas vezes não atendem completamente às 
+            necessidades específicas de cada instituição, exigindo customizações caras e demoradas. Além disso, a dependência de 
+            fornecedores externos pode comprometer a autonomia da instituição em relação à evolução e manutenção do sistema.
+        </p>
+        
+        <p>
+            Do ponto de vista técnico, o desenvolvimento de um sistema proprietário permite total controle sobre a arquitetura, 
+            possibilitando otimizações específicas para o contexto de uso, melhor integração com sistemas legados e maior flexibilidade 
+            para futuras expansões. A utilização de tecnologias modernas e amplamente adotadas como Node.js, Express.js e MySQL 
+            garante que o sistema seja mantido e evoluído por desenvolvedores com conhecimento nas tecnologias utilizadas.
+        </p>
+        
+        <p>
+            A segurança das informações médicas é um aspecto crítico que justifica investimento em desenvolvimento próprio. O sistema 
+            implementa controles de segurança em múltiplas camadas, desde criptografia de dados em repouso até autenticação robusta 
+            e controle granular de acesso baseado em perfis. A conformidade com a LGPD não é apenas uma obrigação legal, mas também 
+            uma garantia de respeito aos direitos dos pacientes sobre seus dados pessoais e médicos.
+        </p>
+        
+        <p>
+            Do ponto de vista econômico, embora o investimento inicial em desenvolvimento seja significativo, os custos recorrentes 
+            de licenciamento de sistemas comerciais são eliminados, resultando em economia a médio e longo prazo. Adicionalmente, 
+            a instituição ganha capacidade de monetizar o sistema através de possível licenciamento para outras instituições de saúde.
+        </p>
+        
+        <h2>1.4 ESTRUTURA DO DOCUMENTO</h2>
+        
+        <p>
+            Este documento está organizado em nove capítulos principais que cobrem todos os aspectos técnicos e operacionais do 
+            Sistema de Gestão Hospitalar e de Serviços de Saúde (SGHSS).
+        </p>
+        
+        <p>
+            O Capítulo 1 apresenta a introdução ao projeto, contextualizando o problema, definindo objetivos e justificando as 
+            escolhas técnicas realizadas. O Capítulo 2 detalha a modelagem do banco de dados, incluindo descrição completa de 
+            todas as 16 tabelas, diagrama entidade-relacionamento visual, relacionamentos entre entidades e constraints implementadas.
+        </p>
+        
+        <p>
+            O Capítulo 3 explica a arquitetura do sistema, abordando as tecnologias utilizadas, estrutura de pastas do projeto, 
+            padrões arquiteturais adotados e fluxo de requisições. O Capítulo 4 apresenta a documentação completa da API, 
+            descrevendo todos os endpoints organizados por módulos funcionais, com exemplos de requisições e respostas.
+        </p>
+        
+        <p>
+            O Capítulo 5 documenta as regras de negócio implementadas no sistema, incluindo validações, restrições e políticas 
+            operacionais. O Capítulo 6 aborda aspectos de segurança e conformidade com LGPD, detalhando os mecanismos de autenticação, 
+            criptografia, controle de acesso e auditoria.
+        </p>
+        
+        <p>
+            O Capítulo 7 fornece instruções detalhadas de instalação e execução do sistema, incluindo configuração de ambiente, 
+            instalação de dependências e configuração do banco de dados. O Capítulo 8 apresenta estratégias de testes e validação, 
+            incluindo usuários de teste e exemplos práticos de uso da API.
+        </p>
+        
+        <p>
+            Por fim, o Capítulo 9 apresenta as conclusões do trabalho, destacando os resultados alcançados e possíveis trabalhos 
+            futuros, seguido pela seção de Referências Bibliográficas utilizadas no desenvolvimento do projeto.
+        </p>
+    </div>
+
+    <!-- ============================================
+         2. MODELAGEM DO BANCO DE DADOS
+         ============================================ -->
+    <div class="page-break">
+        <h1>2 MODELAGEM DO BANCO DE DADOS</h1>
+        
+        <h2>2.1 VISÃO GERAL</h2>
+        
+        <p>
+            O banco de dados do SGHSS foi modelado utilizando o paradigma relacional, implementado em MySQL 5.7+. A modelagem seguiu 
+            os princípios de normalização até a terceira forma normal (3FN) para minimizar redundâncias e garantir integridade dos 
+            dados. O sistema utiliza 16 tabelas inter-relacionadas que cobrem todos os aspectos da gestão hospitalar, desde o cadastro 
+            de usuários até o controle de internações e logs de auditoria.
+        </p>
+        
+        <p>
+            A arquitetura do banco de dados foi projetada considerando os seguintes princípios fundamentais: escalabilidade horizontal 
+            através de índices otimizados, rastreabilidade completa através de timestamps e logs de auditoria, segurança através de 
+            constraints de integridade referencial, e flexibilidade para futuras expansões através de estrutura modular.
+        </p>
+        
+        <p>
+            O charset utilizado é UTF8MB4 com collation unicode_ci, garantindo suporte completo a caracteres especiais e acentuação 
+            da língua portuguesa, além de emojis e caracteres de idiomas diversos. Todos os campos de data e hora utilizam o tipo 
+            TIMESTAMP para garantir precisão e facilitar cálculos temporais.
+        </p>
+        
+        <h2>2.2 DESCRIÇÃO DAS TABELAS</h2>
+        
+        <h3>2.2.1 Tabela: usuarios</h3>
+        
+        <p>
+            A tabela <code>usuarios</code> é o núcleo do sistema de autenticação e controle de acesso. Ela armazena as credenciais 
+            de login e o perfil de acesso de cada usuário do sistema. Esta tabela implementa controles de segurança como bloqueio 
+            após tentativas de login falhas e registro do último acesso.
+        </p>
+        
+        <table>
+            <caption>Tabela 1 - Estrutura da tabela usuarios</caption>
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td>INT (PK, AUTO_INCREMENT)</td>
+                    <td>Identificador único do usuário</td>
+                </tr>
+                <tr>
+                    <td>email</td>
+                    <td>VARCHAR(255) UNIQUE NOT NULL</td>
+                    <td>E-mail do usuário (usado para login)</td>
+                </tr>
+                <tr>
+                    <td>senha_hash</td>
+                    <td>VARCHAR(255) NOT NULL</td>
+                    <td>Hash bcrypt da senha do usuário</td>
+                </tr>
+                <tr>
+                    <td>perfil</td>
+                    <td>ENUM NOT NULL</td>
+                    <td>Perfil de acesso: paciente, profissional, administrador, secretaria</td>
+                </tr>
+                <tr>
+                    <td>ativo</td>
+                    <td>BOOLEAN DEFAULT TRUE</td>
+                    <td>Indica se o usuário está ativo no sistema</td>
+                </tr>
+                <tr>
+                    <td>ultimo_login</td>
+                    <td>TIMESTAMP NULL</td>
+                    <td>Data e hora do último login bem-sucedido</td>
+                </tr>
+                <tr>
+                    <td>tentativas_login</td>
+                    <td>INT DEFAULT 0</td>
+                    <td>Contador de tentativas de login falhas</td>
+                </tr>
+                <tr>
+                    <td>bloqueado</td>
+                    <td>BOOLEAN DEFAULT FALSE</td>
+                    <td>Indica se a conta está bloqueada por segurança</td>
+                </tr>
+                <tr>
+                    <td>criado_em</td>
+                    <td>TIMESTAMP</td>
+                    <td>Data e hora de criação do registro</td>
+                </tr>
+                <tr>
+                    <td>atualizado_em</td>
+                    <td>TIMESTAMP</td>
+                    <td>Data e hora da última atualização</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>2.2.2 Tabela: pacientes</h3>
+        
+        <p>
+            A tabela <code>pacientes</code> armazena todos os dados cadastrais e clínicos dos pacientes atendidos pela instituição. 
+            Esta tabela é central no sistema, relacionando-se com praticamente todos os módulos funcionais. Os campos incluem tanto 
+            dados pessoais obrigatórios quanto informações clínicas relevantes para o atendimento.
+        </p>
+        
+        <table>
+            <caption>Tabela 2 - Estrutura da tabela pacientes</caption>
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td>INT (PK, AUTO_INCREMENT)</td>
+                    <td>Identificador único do paciente</td>
+                </tr>
+                <tr>
+                    <td>nome</td>
+                    <td>VARCHAR(255) NOT NULL</td>
+                    <td>Nome completo do paciente</td>
+                </tr>
+                <tr>
+                    <td>cpf</td>
+                    <td>VARCHAR(11) UNIQUE NOT NULL</td>
+                    <td>CPF do paciente (apenas números)</td>
+                </tr>
+                <tr>
+                    <td>data_nascimento</td>
+                    <td>DATE NOT NULL</td>
+                    <td>Data de nascimento do paciente</td>
+                </tr>
+                <tr>
+                    <td>telefone</td>
+                    <td>VARCHAR(20) NOT NULL</td>
+                    <td>Telefone de contato principal</td>
+                </tr>
+                <tr>
+                    <td>email</td>
+                    <td>VARCHAR(255) UNIQUE NOT NULL</td>
+                    <td>E-mail do paciente</td>
+                </tr>
+                <tr>
+                    <td>endereco</td>
+                    <td>TEXT</td>
+                    <td>Endereço completo (logradouro, número, bairro, cidade, estado, CEP)</td>
+                </tr>
+                <tr>
+                    <td>tipo_sanguineo</td>
+                    <td>VARCHAR(5)</td>
+                    <td>Tipo sanguíneo (A+, A-, B+, B-, AB+, AB-, O+, O-)</td>
+                </tr>
+                <tr>
+                    <td>alergias</td>
+                    <td>TEXT</td>
+                    <td>Descrição de alergias conhecidas</td>
+                </tr>
+                <tr>
+                    <td>doencas_preexistentes</td>
+                    <td>TEXT</td>
+                    <td>Histórico de doenças pré-existentes</td>
+                </tr>
+                <tr>
+                    <td>medicamentos_uso_continuo</td>
+                    <td>TEXT</td>
+                    <td>Medicamentos em uso contínuo</td>
+                </tr>
+                <tr>
+                    <td>convenio_id</td>
+                    <td>INT (FK)</td>
+                    <td>Referência ao convênio médico (se houver)</td>
+                </tr>
+                <tr>
+                    <td>usuario_id</td>
+                    <td>INT (FK)</td>
+                    <td>Referência à conta de usuário associada</td>
+                </tr>
+                <tr>
+                    <td>criado_em</td>
+                    <td>TIMESTAMP</td>
+                    <td>Data e hora de criação do registro</td>
+                </tr>
+                <tr>
+                    <td>atualizado_em</td>
+                    <td>TIMESTAMP</td>
+                    <td>Data e hora da última atualização</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>2.2.3 Tabela: profissionais_saude</h3>
+        
+        <p>
+            A tabela <code>profissionais_saude</code> gerencia os dados dos profissionais que prestam atendimento na instituição, 
+            incluindo médicos, enfermeiros, farmacêuticos, dentistas e outros profissionais de saúde. O campo <code>registro_profissional</code> 
+            é único e armazena o número do conselho profissional (CRM, COREN, CRF, etc.).
+        </p>
+        
+        <table>
+            <caption>Tabela 3 - Estrutura da tabela profissionais_saude</caption>
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td>INT (PK, AUTO_INCREMENT)</td>
+                    <td>Identificador único do profissional</td>
+                </tr>
+                <tr>
+                    <td>nome</td>
+                    <td>VARCHAR(255) NOT NULL</td>
+                    <td>Nome completo do profissional</td>
+                </tr>
+                <tr>
+                    <td>cpf</td>
+                    <td>VARCHAR(11) UNIQUE NOT NULL</td>
+                    <td>CPF do profissional</td>
+                </tr>
+                <tr>
+                    <td>registro_profissional</td>
+                    <td>VARCHAR(50) UNIQUE NOT NULL</td>
+                    <td>Número do registro profissional (CRM, COREN, CRF, etc.)</td>
+                </tr>
+                <tr>
+                    <td>tipo_registro</td>
+                    <td>ENUM NOT NULL</td>
+                    <td>Tipo do registro: CRM, COREN, CRF, CRO, CREFITO, CRP</td>
+                </tr>
+                <tr>
+                    <td>especialidade_id</td>
+                    <td>INT (FK)</td>
+                    <td>Referência à especialidade médica principal</td>
+                </tr>
+                <tr>
+                    <td>telefone</td>
+                    <td>VARCHAR(20)</td>
+                    <td>Telefone de contato</td>
+                </tr>
+                <tr>
+                    <td>email</td>
+                    <td>VARCHAR(255) UNIQUE NOT NULL</td>
+                    <td>E-mail profissional</td>
+                </tr>
+                <tr>
+                    <td>unidade_id</td>
+                    <td>INT (FK)</td>
+                    <td>Referência à unidade principal de atuação</td>
+                </tr>
+                <tr>
+                    <td>usuario_id</td>
+                    <td>INT (FK)</td>
+                    <td>Referência à conta de usuário associada</td>
+                </tr>
+                <tr>
+                    <td>ativo</td>
+                    <td>BOOLEAN DEFAULT TRUE</td>
+                    <td>Indica se o profissional está ativo</td>
+                </tr>
+                <tr>
+                    <td>criado_em</td>
+                    <td>TIMESTAMP</td>
+                    <td>Data e hora de criação do registro</td>
+                </tr>
+                <tr>
+                    <td>atualizado_em</td>
+                    <td>TIMESTAMP</td>
+                    <td>Data e hora da última atualização</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>2.2.4 Tabelas Auxiliares</h3>
+        
+        <p>
+            As tabelas <code>especialidades</code>, <code>unidades</code> e <code>convenios</code> são tabelas auxiliares que 
+            fornecem dados de referência para outras entidades do sistema. A tabela <code>especialidades</code> contém as 
+            especialidades médicas disponíveis (Cardiologia, Pediatria, Ortopedia, etc.). A tabela <code>unidades</code> armazena 
+            informações sobre as unidades da instituição (hospitais, clínicas, laboratórios). A tabela <code>convenios</code> 
+            gerencia os convênios médicos aceitos pela instituição.
+        </p>
+        
+        <h3>2.2.5 Tabela: consultas</h3>
+        
+        <p>
+            A tabela <code>consultas</code> gerencia todos os agendamentos de consultas, tanto presenciais quanto por telemedicina. 
+            Ela relaciona pacientes com profissionais de saúde em datas e horários específicos, controlando o status da consulta 
+            desde o agendamento até a realização ou cancelamento.
+        </p>
+        
+        <table>
+            <caption>Tabela 4 - Estrutura da tabela consultas</caption>
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td>INT (PK, AUTO_INCREMENT)</td>
+                    <td>Identificador único da consulta</td>
+                </tr>
+                <tr>
+                    <td>paciente_id</td>
+                    <td>INT (FK) NOT NULL</td>
+                    <td>Referência ao paciente</td>
+                </tr>
+                <tr>
+                    <td>profissional_id</td>
+                    <td>INT (FK) NOT NULL</td>
+                    <td>Referência ao profissional de saúde</td>
+                </tr>
+                <tr>
+                    <td>unidade_id</td>
+                    <td>INT (FK)</td>
+                    <td>Referência à unidade onde ocorrerá a consulta</td>
+                </tr>
+                <tr>
+                    <td>data_hora</td>
+                    <td>DATETIME NOT NULL</td>
+                    <td>Data e hora agendada para a consulta</td>
+                </tr>
+                <tr>
+                    <td>tipo</td>
+                    <td>ENUM NOT NULL</td>
+                    <td>Tipo da consulta: presencial ou telemedicina</td>
+                </tr>
+                <tr>
+                    <td>status</td>
+                    <td>ENUM DEFAULT 'agendada'</td>
+                    <td>Status: agendada, confirmada, realizada, cancelada, falta</td>
+                </tr>
+                <tr>
+                    <td>motivo_consulta</td>
+                    <td>TEXT</td>
+                    <td>Motivo/queixa principal da consulta</td>
+                </tr>
+                <tr>
+                    <td>observacoes</td>
+                    <td>TEXT</td>
+                    <td>Observações adicionais sobre o agendamento</td>
+                </tr>
+                <tr>
+                    <td>cancelado_em</td>
+                    <td>TIMESTAMP NULL</td>
+                    <td>Data e hora do cancelamento (se aplicável)</td>
+                </tr>
+                <tr>
+                    <td>cancelado_por</td>
+                    <td>INT (FK)</td>
+                    <td>Usuário que realizou o cancelamento</td>
+                </tr>
+                <tr>
+                    <td>criado_em</td>
+                    <td>TIMESTAMP</td>
+                    <td>Data e hora de criação do agendamento</td>
+                </tr>
+                <tr>
+                    <td>atualizado_em</td>
+                    <td>TIMESTAMP</td>
+                    <td>Data e hora da última atualização</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>2.2.6 Tabela: prontuarios</h3>
+        
+        <p>
+            A tabela <code>prontuarios</code> implementa o prontuário eletrônico do paciente, registrando todas as informações 
+            clínicas coletadas durante as consultas. Este é um dos componentes mais críticos do sistema do ponto de vista legal 
+            e médico, pois armazena dados sensíveis protegidos por sigilo médico.
+        </p>
+        
+        <table>
+            <caption>Tabela 5 - Estrutura da tabela prontuarios</caption>
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td>INT (PK, AUTO_INCREMENT)</td>
+                    <td>Identificador único do prontuário</td>
+                </tr>
+                <tr>
+                    <td>consulta_id</td>
+                    <td>INT (FK) NOT NULL</td>
+                    <td>Referência à consulta relacionada</td>
+                </tr>
+                <tr>
+                    <td>paciente_id</td>
+                    <td>INT (FK) NOT NULL</td>
+                    <td>Referência ao paciente</td>
+                </tr>
+                <tr>
+                    <td>profissional_id</td>
+                    <td>INT (FK) NOT NULL</td>
+                    <td>Referência ao profissional que atendeu</td>
+                </tr>
+                <tr>
+                    <td>data_atendimento</td>
+                    <td>DATETIME NOT NULL</td>
+                    <td>Data e hora do atendimento</td>
+                </tr>
+                <tr>
+                    <td>anamnese</td>
+                    <td>TEXT</td>
+                    <td>História clínica e queixa principal</td>
+                </tr>
+                <tr>
+                    <td>exame_fisico</td>
+                    <td>TEXT</td>
+                    <td>Resultados do exame físico</td>
+                </tr>
+                <tr>
+                    <td>hipotese_diagnostica</td>
+                    <td>TEXT</td>
+                    <td>Hipótese diagnóstica ou diagnóstico confirmado</td>
+                </tr>
+                <tr>
+                    <td>conduta</td>
+                    <td>TEXT</td>
+                    <td>Conduta terapêutica e orientações</td>
+                </tr>
+                <tr>
+                    <td>observacoes</td>
+                    <td>TEXT</td>
+                    <td>Observações adicionais</td>
+                </tr>
+                <tr>
+                    <td>criado_em</td>
+                    <td>TIMESTAMP</td>
+                    <td>Data e hora de criação do prontuário</td>
+                </tr>
+                <tr>
+                    <td>atualizado_em</td>
+                    <td>TIMESTAMP</td>
+                    <td>Data e hora da última atualização</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>2.2.7 Tabelas de Suporte Clínico</h3>
+        
+        <p>
+            As tabelas <code>prescricoes</code> e <code>exames</code> complementam o prontuário eletrônico. A tabela 
+            <code>prescricoes</code> armazena todas as prescrições médicas emitidas, incluindo medicamentos, posologia, validade 
+            e tipo de receita (simples, controlada ou especial). A tabela <code>exames</code> gerencia solicitações de exames 
+            laboratoriais e de imagem, controlando seu status desde a solicitação até a disponibilização dos resultados.
+        </p>
+        
+        <h3>2.2.8 Tabelas de Gestão de Agenda</h3>
+        
+        <p>
+            As tabelas <code>agendas_profissionais</code> e <code>bloqueios_agenda</code> trabalham em conjunto para gerenciar 
+            a disponibilidade dos profissionais de saúde. A primeira define os horários regulares de trabalho por dia da semana, 
+            enquanto a segunda permite bloquear períodos específicos para férias, ausências ou outros compromissos.
+        </p>
+        
+        <h3>2.2.9 Tabelas de Gestão Hospitalar</h3>
+        
+        <p>
+            As tabelas <code>leitos</code> e <code>internacoes</code> gerenciam o controle de internações hospitalares. A tabela 
+            <code>leitos</code> mantém o cadastro de todos os leitos disponíveis nas unidades hospitalares, controlando seu status 
+            (disponível, ocupado, em manutenção ou bloqueado). A tabela <code>internacoes</code> registra todo o histórico de 
+            internações, desde a admissão até a alta ou outros desfechos.
+        </p>
+        
+        <h3>2.2.10 Tabelas de Auditoria e Notificações</h3>
+        
+        <p>
+            A tabela <code>logs_auditoria</code> é fundamental para rastreabilidade e conformidade legal, registrando todas as 
+            ações críticas realizadas no sistema. Ela armazena informações sobre quem realizou a ação, quando, qual recurso foi 
+            afetado e, no caso de alterações, os dados antes e depois da modificação. A tabela <code>notificacoes</code> gerencia 
+            o envio de notificações por e-mail, SMS ou push notifications para usuários do sistema.
+        </p>
+        
+        <h2>2.3 DIAGRAMA ENTIDADE-RELACIONAMENTO</h2>
+        
+        <p>
+            O diagrama entidade-relacionamento (Figura 1) apresenta visualmente a estrutura completa do banco de dados, mostrando 
+            todas as 16 tabelas e seus relacionamentos. As cardinalidades estão representadas na notação pé de galinha (crow's foot), 
+            onde os símbolos indicam relações um-para-um (1:1), um-para-muitos (1:N) e muitos-para-muitos (N:N).
+        </p>
+        
+        <div class="figura">
+            <img src="diagrama_er.png" alt="Diagrama Entidade-Relacionamento do SGHSS" style="max-width: 100%; height: auto;">
+            <figcaption>Figura 1 - Diagrama Entidade-Relacionamento do banco de dados SGHSS</figcaption>
+        </div>
+        
+        <h2>2.4 RELACIONAMENTOS</h2>
+        
+        <h3>2.4.1 Relacionamentos 1:1 (Um para Um)</h3>
+        
+        <p>
+            Os relacionamentos um-para-um no sistema SGHSS conectam a tabela <code>usuarios</code> com <code>pacientes</code> e 
+            <code>profissionais_saude</code>. Cada paciente ou profissional possui exatamente uma conta de usuário para acesso 
+            ao sistema. Esta separação entre dados de autenticação e dados cadastrais melhora a segurança e facilita a manutenção.
+        </p>
+        
+        <h3>2.4.2 Relacionamentos 1:N (Um para Muitos)</h3>
+        
+        <p>
+            A maioria dos relacionamentos no sistema são do tipo um-para-muitos. Por exemplo, um paciente pode ter múltiplas 
+            consultas, prontuários, prescrições e exames. Da mesma forma, um profissional de saúde pode atender múltiplos pacientes 
+            e ter várias consultas agendadas. Estes relacionamentos são implementados através de chaves estrangeiras que referenciam 
+            a chave primária da tabela pai.
+        </p>
+        
+        <p>
+            Exemplos importantes de relacionamentos 1:N incluem: um convênio atende múltiplos pacientes; uma especialidade é 
+            atribuída a múltiplos profissionais; uma unidade hospitalar possui múltiplos profissionais, leitos e consultas; 
+            um prontuário pode conter múltiplas prescrições; uma consulta pode gerar um prontuário.
+        </p>
+        
+        <h3>2.4.3 Relacionamentos Complexos</h3>
+        
+        <p>
+            Alguns relacionamentos no sistema envolvem múltiplas entidades. Por exemplo, a tabela <code>consultas</code> conecta 
+            pacientes, profissionais e unidades, criando um relacionamento ternário. Da mesma forma, a tabela <code>prontuarios</code> 
+            relaciona consultas, pacientes e profissionais, garantindo rastreabilidade completa de cada atendimento.
+        </p>
+        
+        <p>
+            A tabela <code>leitos</code> possui um relacionamento opcional com <code>pacientes</code> (0..1), pois um leito pode 
+            estar disponível (sem paciente) ou ocupado (com paciente). Este tipo de relacionamento opcional é crucial para 
+            representar corretamente o estado do sistema em tempo real.
+        </p>
+        
+        <h2>2.5 CONSTRAINTS E ÍNDICES</h2>
+        
+        <h3>2.5.1 Constraints de Integridade Referencial</h3>
+        
+        <p>
+            Todas as chaves estrangeiras no sistema possuem constraints de integridade referencial implementadas através do comando 
+            FOREIGN KEY. Estas constraints garantem que não existam referências órfãs no banco de dados. Por exemplo, não é possível 
+            criar uma consulta referenciando um paciente ou profissional que não existe. Da mesma forma, tentar deletar um paciente 
+            que possui consultas associadas resultaria em erro, protegendo a integridade dos dados históricos.
+        </p>
+        
+        <h3>2.5.2 Constraints de Unicidade</h3>
+        
+        <p>
+            Campos que devem ser únicos no sistema possuem constraint UNIQUE. Exemplos incluem: CPF de pacientes e profissionais, 
+            e-mails, registro profissional (CRM, COREN, etc.), CNPJ de convênios e unidades. Estas constraints são implementadas 
+            no nível do banco de dados para garantir unicidade mesmo em cenários de concorrência.
+        </p>
+        
+        <h3>2.5.3 Constraints de Valores Padrão</h3>
+        
+        <p>
+            Diversos campos possuem valores padrão definidos através do comando DEFAULT. Por exemplo, o campo <code>ativo</code> 
+            em várias tabelas possui DEFAULT TRUE, o campo <code>status</code> na tabela consultas possui DEFAULT 'agendada', 
+            e os campos de timestamp possuem DEFAULT CURRENT_TIMESTAMP para registro automático da data de criação.
+        </p>
+        
+        <h3>2.5.4 Índices de Performance</h3>
+        
+        <p>
+            O sistema implementa índices estratégicos para otimizar as consultas mais frequentes. Índices foram criados em campos 
+            utilizados em cláusulas WHERE, JOIN e ORDER BY. Exemplos incluem: índices em CPF e nome de pacientes para buscas rápidas, 
+            índice em data_hora de consultas para queries temporais, índice em usuario_id em logs de auditoria para auditoria por usuário, 
+            índices compostos em tabelas de relacionamento para otimizar joins.
+        </p>
+        
+        <p>
+            A estratégia de indexação foi balanceada entre performance de leitura e overhead de escrita. Índices desnecessários 
+            foram evitados para não prejudicar operações de INSERT e UPDATE. O plano de indexação foi validado através de análise 
+            de EXPLAIN PLAN das queries mais críticas do sistema.
+        </p>
+    </div>
+
+    <!-- ============================================
+         3. ARQUITETURA DO SISTEMA
+         ============================================ -->
+    <div class="page-break">
+        <h1>3 ARQUITETURA DO SISTEMA</h1>
+        
+        <h2>3.1 TECNOLOGIAS UTILIZADAS</h2>
+        
+        <p>
+            O backend do SGHSS foi desenvolvido utilizando uma stack tecnológica moderna e consolidada no mercado, garantindo 
+            robustez, escalabilidade e facilidade de manutenção. As principais tecnologias utilizadas são:
+        </p>
+        
+        <ul>
+            <li><strong>Node.js (v14+)</strong>: Ambiente de execução JavaScript server-side baseado no motor V8 do Chrome. 
+            Oferece alto desempenho, arquitetura event-driven non-blocking I/O ideal para aplicações com alto volume de requisições 
+            concorrentes, e vasto ecossistema de bibliotecas através do NPM.</li>
+            
+            <li><strong>Express.js (v4.x)</strong>: Framework web minimalista e flexível para Node.js. Fornece conjunto robusto 
+            de recursos para aplicações web e mobile, facilita criação de APIs RESTful, oferece sistema de middlewares poderoso 
+            para modularização de funcionalidades, e possui excelente documentação e comunidade ativa.</li>
+            
+            <li><strong>MySQL (v5.7+)</strong>: Sistema de gerenciamento de banco de dados relacional open-source. Escolhido por 
+            sua maturidade e confiabilidade em ambientes de produção, suporte robusto a transações ACID, excelente performance 
+            para operações de leitura e escrita, e ferramentas maduras de backup e replicação.</li>
+            
+            <li><strong>JWT (JSON Web Tokens)</strong>: Padrão aberto (RFC 7519) para criação de tokens de acesso. Utilizado para 
+            autenticação stateless, permitindo escalabilidade horizontal, tokens auto-contidos com informações do usuário, 
+            e facilidade de integração com aplicações frontend.</li>
+            
+            <li><strong>Bcrypt</strong>: Biblioteca de hashing de senhas baseada no algoritmo Blowfish. Implementa salt automático 
+            para cada senha, permite configuração do custo computacional (rounds), e é resistente a ataques de força bruta e 
+            rainbow tables.</li>
+            
+            <li><strong>Cors (Cross-Origin Resource Sharing)</strong>: Middleware para habilitar CORS no Express. Permite controle 
+            granular de origens permitidas, essencial para comunicação entre frontend e backend em domínios diferentes.</li>
+            
+            <li><strong>Dotenv</strong>: Biblioteca para carregar variáveis de ambiente a partir de arquivo .env. Facilita 
+            configuração de ambientes diferentes (desenvolvimento, teste, produção) e mantém credenciais sensíveis fora do código-fonte.</li>
+        </ul>
+        
+        <p>
+            A escolha destas tecnologias foi baseada em critérios de maturidade, documentação disponível, tamanho da comunidade, 
+            performance, segurança e facilidade de aprendizado. Todas as tecnologias escolhidas são amplamente utilizadas na 
+            indústria e possuem longo histórico de uso em aplicações de missão crítica.
+        </p>
+        
+        <h2>3.2 ESTRUTURA DE PASTAS</h2>
+        
+        <p>
+            O projeto foi organizado seguindo o padrão MVC (Model-View-Controller) adaptado para APIs RESTful, com separação 
+            clara de responsabilidades entre as camadas. A estrutura de diretórios é a seguinte:
+        </p>
+        
+        <pre>
+sghss_backend/
+├── config/
+│   └── database.js          # Configuração da conexão com MySQL
+├── controllers/
+│   ├── authController.js           # Lógica de autenticação
+│   ├── pacientesController.js      # Operações com pacientes
+│   ├── profissionaisController.js  # Operações com profissionais
+│   ├── consultasController.js      # Gerenciamento de consultas
+│   ├── prontuariosController.js    # Prontuários eletrônicos
+│   ├── prescricoesController.js    # Prescrições médicas
+│   ├── examesController.js         # Solicitação de exames
+│   ├── especialidadesController.js # Especialidades médicas
+│   ├── unidadesController.js       # Unidades hospitalares
+│   ├── relatoriosController.js     # Relatórios gerenciais
+│   ├── lgpdController.js           # Funcionalidades LGPD
+│   └── logsController.js           # Logs de auditoria
+├── middleware/
+│   ├── auth.js              # Middleware de autenticação JWT
+│   └── logger.js            # Sistema de logs
+├── routes/
+│   ├── auth.js              # Rotas de autenticação
+│   ├── pacientes.js         # Rotas de pacientes
+│   ├── profissionais.js     # Rotas de profissionais
+│   ├── consultas.js         # Rotas de consultas
+│   ├── prontuarios.js       # Rotas de prontuários
+│   ├── prescricoes.js       # Rotas de prescrições
+│   ├── exames.js            # Rotas de exames
+│   ├── especialidades.js    # Rotas de especialidades
+│   ├── unidades.js          # Rotas de unidades
+│   ├── relatorios.js        # Rotas de relatórios
+│   ├── lgpd.js              # Rotas LGPD
+│   └── logs.js              # Rotas de logs
+├── sql/
+│   ├── schema.sql           # Script de criação das tabelas
+│   └── seeds.sql            # Dados iniciais para testes
+├── .env.example             # Exemplo de variáveis de ambiente
+├── .gitignore               # Arquivos ignorados pelo Git
+├── package.json             # Dependências e scripts do projeto
+├── server.js                # Arquivo principal da aplicação
+└── README.md                # Documentação do projeto</pre>
+        
+        <p>
+            A pasta <code>config/</code> contém arquivos de configuração, especialmente a conexão com o banco de dados. 
+            A pasta <code>controllers/</code> implementa a lógica de negócio de cada módulo funcional. A pasta <code>middleware/</code> 
+            contém middlewares reutilizáveis como autenticação e logging. A pasta <code>routes/</code> define as rotas da API 
+            e conecta cada endpoint ao respectivo controller. A pasta <code>sql/</code> contém scripts de banco de dados para 
+            criação das tabelas e inserção de dados iniciais.
+        </p>
+        
+        <h2>3.3 PADRÕES ARQUITETURAIS ADOTADOS</h2>
+        
+        <h3>3.3.1 Padrão MVC (Model-View-Controller)</h3>
+        
+        <p>
+            O sistema utiliza uma variação do padrão MVC adaptada para APIs RESTful. Os Models estão implícitos através das 
+            queries SQL executadas nos controllers. Os Controllers contêm toda a lógica de negócio e interação com o banco de 
+            dados. As Views são representadas pelos objetos JSON retornados pela API. Esta arquitetura promove separação de 
+            responsabilidades e facilita manutenção e evolução do código.
+        </p>
+        
+        <h3>3.3.2 RESTful API Design</h3>
+        
+        <p>
+            A API segue os princípios REST (Representational State Transfer), utilizando os verbos HTTP de forma semântica: 
+            GET para leitura de dados, POST para criação de novos recursos, PUT para atualização completa, PATCH para atualização 
+            parcial (não implementado no escopo atual), DELETE para remoção de recursos. As URLs são estruturadas de forma hierárquica 
+            e intuitiva (/api/v1/recurso/:id). Os status codes HTTP são utilizados corretamente para indicar o resultado das operações 
+            (200, 201, 400, 401, 403, 404, 500).
+        </p>
+        
+        <h3>3.3.3 Middleware Pattern</h3>
+        
+        <p>
+            O Express.js utiliza o padrão de middlewares, onde cada requisição passa por uma cadeia de funções antes de chegar 
+            ao controller final. O sistema implementa middlewares para autenticação JWT, logging de requisições, parsing de JSON, 
+            tratamento de erros, e validação de dados. Este padrão permite modularização de funcionalidades transversais e 
+            facilita adição de novas funcionalidades sem modificar código existente.
+        </p>
+        
+        <h3>3.3.4 Dependency Injection</h3>
+        
+        <p>
+            Embora não formalmente implementado através de um container IoC, o sistema utiliza princípios de injeção de dependências 
+            através da importação de módulos. As configurações são carregadas através de variáveis de ambiente, permitindo diferentes 
+            configurações para diferentes ambientes sem modificar código.
+        </p>
+        
+        <h2>3.4 FLUXO DE REQUISIÇÕES</h2>
+        
+        <p>
+            O fluxo típico de uma requisição no sistema SGHSS segue os seguintes passos:
+        </p>
+        
+        <ol>
+            <li><strong>Recepção da Requisição</strong>: O servidor Express recebe a requisição HTTP do cliente na porta configurada 
+            (padrão 3000).</li>
+            
+            <li><strong>Logging</strong>: Um middleware de logging registra informações básicas da requisição (método, path, timestamp) 
+            no console para fins de debug e monitoramento.</li>
+            
+            <li><strong>Parsing</strong>: Middlewares do Express fazem parsing do body JSON e dos parâmetros da URL.</li>
+            
+            <li><strong>CORS</strong>: O middleware CORS verifica se a origem da requisição é permitida e adiciona os headers 
+            apropriados na resposta.</li>
+            
+            <li><strong>Roteamento</strong>: O Express Router direciona a requisição para o arquivo de rotas apropriado com base 
+            no path (/api/v1/auth, /api/v1/pacientes, etc.).</li>
+            
+            <li><strong>Autenticação</strong>: Para rotas protegidas, o middleware de autenticação JWT extrai e valida o token 
+            do header Authorization, decodifica o payload e anexa as informações do usuário ao objeto request.</li>
+            
+            <li><strong>Autorização</strong>: Alguns endpoints verificam se o perfil do usuário autenticado possui permissão 
+            para realizar a operação solicitada.</li>
+            
+            <li><strong>Controller</strong>: A requisição chega ao controller apropriado, que contém a lógica de negócio específica 
+            do endpoint.</li>
+            
+            <li><strong>Validação</strong>: O controller valida os dados de entrada, verificando tipos, formatos, obrigatoriedade 
+            e regras de negócio.</li>
+            
+            <li><strong>Banco de Dados</strong>: O controller executa queries SQL no banco MySQL através da conexão configurada, 
+            utilizando prepared statements para segurança.</li>
+            
+            <li><strong>Log de Auditoria</strong>: Para operações críticas (acesso a prontuários, alteração de dados, etc.), 
+            um registro é inserido na tabela logs_auditoria.</li>
+            
+            <li><strong>Resposta</strong>: O controller formata a resposta em JSON com os dados solicitados ou mensagem de erro, 
+            define o status code HTTP apropriado, e envia a resposta ao cliente.</li>
+            
+            <li><strong>Tratamento de Erros</strong>: Caso ocorra algum erro em qualquer etapa, o middleware de tratamento de 
+            erros captura a exceção, loga o erro no console, e retorna uma resposta JSON com informações do erro ao cliente.</li>
+        </ol>
+        
+        <p>
+            Este fluxo garante que todas as requisições sejam processadas de forma consistente, com validações adequadas, 
+            autenticação e autorização quando necessário, e logging apropriado para auditoria e debugging.
+        </p>
+    </div>
+
+    <!-- ============================================
+         4. DOCUMENTAÇÃO DA API
+         ============================================ -->
+    <div class="page-break">
+        <h1>4 DOCUMENTAÇÃO DA API</h1>
+        
+        <h2>4.1 CONVENÇÕES E PADRÕES</h2>
+        
+        <p>
+            A API do SGHSS segue convenções padronizadas que garantem consistência e previsibilidade. A URL base de todos os 
+            endpoints é <code>http://localhost:3000/api/v1</code>, onde o versionamento (v1) permite evolução da API mantendo 
+            compatibilidade com versões antigas. Todas as requisições e respostas utilizam formato JSON com charset UTF-8.
+        </p>
+        
+        <p>
+            Os códigos de status HTTP seguem a semântica padrão: 200 OK para operações bem-sucedidas de leitura ou atualização, 
+            201 Created para criação de novos recursos, 204 No Content para operações bem-sucedidas sem conteúdo de retorno, 
+            400 Bad Request para dados de entrada inválidos, 401 Unauthorized para requisições sem autenticação ou com token 
+            inválido, 403 Forbidden para operações sem permissão, 404 Not Found para recursos não encontrados, e 500 Internal 
+            Server Error para erros inesperados no servidor.
+        </p>
+        
+        <p>
+            Rotas protegidas exigem autenticação através de token JWT enviado no header: 
+            <code>Authorization: Bearer &lt;token&gt;</code>. O token é obtido através do endpoint de login e deve ser incluído 
+            em todas as requisições subsequentes a endpoints protegidos.
+        </p>
+        
+        <h2>4.2 MÓDULO DE AUTENTICAÇÃO</h2>
+        
+        <h3>4.2.1 POST /api/v1/auth/signup - Cadastro de Novo Usuário</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo post">POST</span>
+                <span class="url">/api/v1/auth/signup</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Cria uma nova conta de usuário no sistema com perfil de paciente. 
+                Valida unicidade de CPF e e-mail, força de senha, e cria automaticamente o registro de paciente vinculado.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> Não requerida</p>
+        
+        <p class="no-indent"><strong>Request Body (JSON):</strong></p>
+        <pre>{
+  "nome": "João Silva",
+  "cpf": "12345678900",
+  "email": "joao@email.com",
+  "senha": "Senha@123",
+  "telefone": "11987654321",
+  "data_nascimento": "1990-05-15"
+}</pre>
+        
+        <p class="no-indent"><strong>Validações:</strong></p>
+        <ul class="no-indent">
+            <li>CPF deve ter 11 dígitos numéricos e ser único</li>
+            <li>E-mail deve ser válido e único</li>
+            <li>Senha deve ter no mínimo 8 caracteres, incluindo maiúsculas, minúsculas, números e caracteres especiais</li>
+            <li>Telefone deve estar em formato válido</li>
+            <li>Data de nascimento não pode ser futura</li>
+        </ul>
+        
+        <p class="no-indent"><strong>Response 201 (Created):</strong></p>
+        <pre>{
+  "id": 1,
+  "nome": "João Silva",
+  "email": "joao@email.com",
+  "perfil": "paciente",
+  "mensagem": "Usuário cadastrado com sucesso"
+}</pre>
+        
+        <h3>4.2.2 POST /api/v1/auth/login - Autenticação</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo post">POST</span>
+                <span class="url">/api/v1/auth/login</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Autentica um usuário no sistema e retorna um token JWT válido por 24 horas. 
+                Implementa controle de tentativas falhas, bloqueando a conta após 5 tentativas incorretas.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> Não requerida</p>
+        
+        <p class="no-indent"><strong>Request Body (JSON):</strong></p>
+        <pre>{
+  "email": "joao@email.com",
+  "senha": "Senha@123"
+}</pre>
+        
+        <p class="no-indent"><strong>Response 200 (OK):</strong></p>
+        <pre>{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "usuario": {
+    "id": 1,
+    "nome": "João Silva",
+    "email": "joao@email.com",
+    "perfil": "paciente"
+  },
+  "expira_em": "2025-12-16T12:00:00Z"
+}</pre>
+        
+        <h2>4.3 MÓDULO DE PACIENTES</h2>
+        
+        <h3>4.3.1 GET /api/v1/pacientes - Listar Pacientes</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo get">GET</span>
+                <span class="url">/api/v1/pacientes?page=1&limit=10&busca=nome</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Retorna lista paginada de pacientes cadastrados no sistema. 
+                Permite busca por nome ou CPF. Acessível por administradores, secretárias e profissionais de saúde.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token (perfis: admin, profissional, secretaria)</p>
+        
+        <p class="no-indent"><strong>Query Parameters:</strong></p>
+        <ul class="no-indent">
+            <li><code>page</code> (opcional): Número da página, default 1</li>
+            <li><code>limit</code> (opcional): Itens por página, default 10, máximo 100</li>
+            <li><code>busca</code> (opcional): Termo para buscar em nome ou CPF</li>
+        </ul>
+        
+        <p class="no-indent"><strong>Response 200 (OK):</strong></p>
+        <pre>{
+  "total": 45,
+  "pagina_atual": 1,
+  "total_paginas": 5,
+  "pacientes": [
+    {
+      "id": 1,
+      "nome": "João Silva",
+      "cpf": "12345678900",
+      "email": "joao@email.com",
+      "telefone": "11987654321",
+      "data_nascimento": "1990-05-15"
+    },
+    ...
+  ]
+}</pre>
+        
+        <h3>4.3.2 GET /api/v1/pacientes/:id - Obter Detalhes do Paciente</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo get">GET</span>
+                <span class="url">/api/v1/pacientes/:id</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Retorna informações completas de um paciente específico, incluindo dados clínicos 
+                e convênio. Pacientes podem acessar apenas seus próprios dados.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token (todos os perfis autenticados)</p>
+        
+        <p class="no-indent"><strong>Response 200 (OK):</strong></p>
+        <pre>{
+  "id": 1,
+  "nome": "João Silva",
+  "cpf": "12345678900",
+  "email": "joao@email.com",
+  "telefone": "11987654321",
+  "data_nascimento": "1990-05-15",
+  "endereco": {
+    "logradouro": "Av. Paulista, 1000",
+    "bairro": "Bela Vista",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "cep": "01310-100"
+  },
+  "tipo_sanguineo": "A+",
+  "alergias": "Nenhuma",
+  "doencas_preexistentes": "Hipertensão controlada",
+  "convenio": {
+    "id": 1,
+    "nome": "Unimed"
+  },
+  "criado_em": "2025-01-10T10:30:00Z"
+}</pre>
+        
+        <h2>4.4 MÓDULO DE PROFISSIONAIS</h2>
+        
+        <h3>4.4.1 GET /api/v1/profissionais - Listar Profissionais</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo get">GET</span>
+                <span class="url">/api/v1/profissionais?especialidade_id=3&unidade_id=1</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Retorna lista de profissionais de saúde cadastrados. Permite filtros por especialidade 
+                e unidade. Endpoint público para facilitar busca de profissionais por pacientes.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> Não requerida (informações públicas)</p>
+        
+        <p class="no-indent"><strong>Query Parameters:</strong></p>
+        <ul class="no-indent">
+            <li><code>especialidade_id</code> (opcional): Filtrar por especialidade</li>
+            <li><code>unidade_id</code> (opcional): Filtrar por unidade</li>
+        </ul>
+        
+        <h3>4.4.2 GET /api/v1/profissionais/:id/agenda - Ver Agenda de Disponibilidade</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo get">GET</span>
+                <span class="url">/api/v1/profissionais/:id/agenda?data_inicio=2025-12-16&data_fim=2025-12-20</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Retorna horários disponíveis de um profissional em um período específico, 
+                considerando consultas já agendadas e bloqueios de agenda (férias, ausências).
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token</p>
+        
+        <p class="no-indent"><strong>Query Parameters:</strong></p>
+        <ul class="no-indent">
+            <li><code>data_inicio</code> (obrigatório): Data inicial no formato YYYY-MM-DD</li>
+            <li><code>data_fim</code> (obrigatório): Data final no formato YYYY-MM-DD</li>
+        </ul>
+        
+        <p class="no-indent"><strong>Response 200 (OK):</strong></p>
+        <pre>{
+  "profissional": {
+    "id": 5,
+    "nome": "Dr. Carlos Mendes",
+    "especialidade": "Cardiologia"
+  },
+  "disponibilidade": [
+    {
+      "data": "2025-12-16",
+      "horarios": ["09:00", "09:30", "10:00", "14:00", "14:30"]
+    },
+    {
+      "data": "2025-12-17",
+      "horarios": ["09:00", "10:00", "11:00"]
+    }
+  ]
+}</pre>
+        
+        <h2>4.5 MÓDULO DE CONSULTAS</h2>
+        
+        <h3>4.5.1 POST /api/v1/consultas - Agendar Consulta</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo post">POST</span>
+                <span class="url">/api/v1/consultas</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Cria um novo agendamento de consulta, validando disponibilidade do profissional, 
+                antecedência mínima e ausência de conflitos de horário.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token</p>
+        
+        <p class="no-indent"><strong>Request Body (JSON):</strong></p>
+        <pre>{
+  "paciente_id": 1,
+  "profissional_id": 5,
+  "unidade_id": 1,
+  "data_hora": "2025-12-20T14:00:00",
+  "tipo": "presencial",
+  "motivo_consulta": "Dor no peito e falta de ar"
+}</pre>
+        
+        <p class="no-indent"><strong>Validações:</strong></p>
+        <ul class="no-indent">
+            <li>Profissional deve estar ativo e disponível no horário solicitado</li>
+            <li>Paciente não pode ter outra consulta no mesmo horário</li>
+            <li>Antecedência mínima configurável (padrão 2 horas)</li>
+            <li>Horário deve estar dentro da agenda do profissional</li>
+        </ul>
+        
+        <p class="no-indent"><strong>Response 201 (Created):</strong></p>
+        <pre>{
+  "id": 10,
+  "paciente": "João Silva",
+  "profissional": "Dr. Carlos Mendes",
+  "data_hora": "2025-12-20T14:00:00",
+  "tipo": "presencial",
+  "status": "agendada",
+  "unidade": "Hospital Central",
+  "mensagem": "Consulta agendada com sucesso. Confirmação enviada por e-mail."
+}</pre>
+        
+        <h3>4.5.2 PUT /api/v1/consultas/:id/cancelar - Cancelar Consulta</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo put">PUT</span>
+                <span class="url">/api/v1/consultas/:id/cancelar</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Cancela uma consulta agendada, validando antecedência mínima configurável (padrão 24 horas). 
+                Registra o usuário que realizou o cancelamento e envia notificações.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token</p>
+        
+        <p class="no-indent"><strong>Request Body (JSON):</strong></p>
+        <pre>{
+  "motivo_cancelamento": "Imprevisto pessoal"
+}</pre>
+        
+        <h2>4.6 MÓDULO DE PRONTUÁRIOS</h2>
+        
+        <h3>4.6.1 POST /api/v1/prontuarios - Criar Prontuário</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo post">POST</span>
+                <span class="url">/api/v1/prontuarios</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Cria um novo prontuário médico para uma consulta realizada. Apenas profissionais 
+                de saúde podem criar prontuários. Gera automaticamente log de auditoria.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token (perfil: profissional)</p>
+        
+        <p class="no-indent"><strong>Request Body (JSON):</strong></p>
+        <pre>{
+  "consulta_id": 10,
+  "paciente_id": 1,
+  "anamnese": "Paciente relata dor torácica há 2 dias, de intensidade moderada...",
+  "exame_fisico": "PA: 120x80mmHg, FC: 72bpm, FR: 16irpm. ACV: RCR 2T BNF...",
+  "hipotese_diagnostica": "Possível angina estável. Descartar IAM.",
+  "conduta": "Solicitado ECG, troponina e CKMB. Orientado repouso. Retorno em 7 dias.",
+  "observacoes": "Paciente ansioso, negando outros sintomas."
+}</pre>
+        
+        <h3>4.6.2 GET /api/v1/prontuarios/paciente/:paciente_id - Histórico do Paciente</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo get">GET</span>
+                <span class="url">/api/v1/prontuarios/paciente/:paciente_id</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Retorna histórico completo de prontuários de um paciente, ordenado cronologicamente. 
+                Pacientes podem acessar apenas seus próprios prontuários. Profissionais acessam prontuários de pacientes que atenderam.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token</p>
+        
+        <h2>4.7 MÓDULO DE PRESCRIÇÕES</h2>
+        
+        <h3>4.7.1 POST /api/v1/prescricoes - Criar Prescrição</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo post">POST</span>
+                <span class="url">/api/v1/prescricoes</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Emite uma prescrição médica digital com assinatura eletrônica. Define automaticamente 
+                validade baseada no tipo de receita (30 dias para controlada, 6 meses para simples).
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token (perfil: profissional)</p>
+        
+        <p class="no-indent"><strong>Request Body (JSON):</strong></p>
+        <pre>{
+  "prontuario_id": 15,
+  "paciente_id": 1,
+  "medicamentos": [
+    {
+      "nome": "AAS 100mg",
+      "posologia": "1 comprimido ao dia, via oral, pela manhã",
+      "duracao": "uso contínuo"
+    },
+    {
+      "nome": "Atenolol 50mg",
+      "posologia": "1 comprimido 2x ao dia (manhã e noite)",
+      "duracao": "30 dias"
+    }
+  ],
+  "tipo_receita": "simples",
+  "observacoes": "Tomar com água, evitar álcool"
+}</pre>
+        
+        <h2>4.8 MÓDULO DE EXAMES</h2>
+        
+        <h3>4.8.1 POST /api/v1/exames - Solicitar Exame</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo post">POST</span>
+                <span class="url">/api/v1/exames</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Cria uma solicitação de exame laboratorial ou de imagem. Apenas profissionais 
+                podem solicitar exames.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token (perfil: profissional)</p>
+        
+        <p class="no-indent"><strong>Request Body (JSON):</strong></p>
+        <pre>{
+  "paciente_id": 1,
+  "tipo_exame": "Eletrocardiograma (ECG)",
+  "observacoes": "Urgente - paciente com dor torácica. Descartar alterações isquêmicas."
+}</pre>
+        
+        <h2>4.9 MÓDULOS AUXILIARES</h2>
+        
+        <h3>4.9.1 GET /api/v1/especialidades - Listar Especialidades</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo get">GET</span>
+                <span class="url">/api/v1/especialidades</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Retorna lista de todas as especialidades médicas cadastradas no sistema. Endpoint público.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> Não requerida</p>
+        
+        <h3>4.9.2 GET /api/v1/unidades - Listar Unidades</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo get">GET</span>
+                <span class="url">/api/v1/unidades</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Retorna lista de unidades hospitalares (hospitais, clínicas, laboratórios) com endereços 
+                e telefones. Endpoint público.
+            </div>
+        </div>
+        
+        <h2>4.10 MÓDULO DE RELATÓRIOS</h2>
+        
+        <h3>4.10.1 GET /api/v1/relatorios/atendimentos - Relatório de Atendimentos</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo get">GET</span>
+                <span class="url">/api/v1/relatorios/atendimentos?data_inicio=2025-12-01&data_fim=2025-12-31</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Gera relatório estatístico de atendimentos com totalizações por status, especialidade 
+                e unidade. Acessível apenas por administradores.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token (perfil: administrador)</p>
+        
+        <h2>4.11 MÓDULO LGPD</h2>
+        
+        <h3>4.11.1 GET /api/v1/lgpd/meus-dados - Acessar Meus Dados (LGPD)</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo get">GET</span>
+                <span class="url">/api/v1/lgpd/meus-dados</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Retorna todos os dados pessoais e clínicos do paciente, conforme direito de acesso 
+                garantido pela LGPD (Art. 18, II). Inclui histórico de acessos aos dados.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token (perfil: paciente)</p>
+        
+        <h3>4.11.2 DELETE /api/v1/lgpd/excluir-dados - Solicitar Exclusão de Dados (LGPD)</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo delete">DELETE</span>
+                <span class="url">/api/v1/lgpd/excluir-dados</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Solicita exclusão/anonimização dos dados pessoais, conforme direito ao esquecimento 
+                (LGPD Art. 18, VI). Dados clínicos obrigatórios por lei são mantidos anonimizados.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token (perfil: paciente)</p>
+        
+        <p class="no-indent"><strong>Request Body (JSON):</strong></p>
+        <pre>{
+  "confirmacao": "CONFIRMO A EXCLUSÃO DOS MEUS DADOS",
+  "motivo": "Não desejo mais utilizar o sistema"
+}</pre>
+        
+        <h2>4.12 MÓDULO DE LOGS</h2>
+        
+        <h3>4.12.1 GET /api/v1/logs/auditoria - Consultar Logs de Auditoria</h3>
+        
+        <div class="endpoint">
+            <div>
+                <span class="metodo get">GET</span>
+                <span class="url">/api/v1/logs/auditoria?usuario_id=5&acao=consulta_prontuario</span>
+            </div>
+            <div class="descricao">
+                <strong>Descrição:</strong> Retorna logs de auditoria do sistema com filtros por usuário, ação e período. 
+                Acessível apenas por administradores para fins de compliance e investigação.
+            </div>
+        </div>
+        
+        <p class="no-indent"><strong>Autenticação:</strong> JWT Token (perfil: administrador)</p>
+    </div>
+
+    <!-- ============================================
+         5. REGRAS DE NEGÓCIO
+         ============================================ -->
+    <div class="page-break">
+        <h1>5 REGRAS DE NEGÓCIO</h1>
+        
+        <h2>5.1 CADASTRO E VALIDAÇÕES</h2>
+        
+        <p>
+            O sistema implementa regras rigorosas de validação para garantir integridade dos dados. No cadastro de pacientes, 
+            o CPF deve ser único no sistema e passar pela validação do algoritmo dos dígitos verificadores. O e-mail deve ser 
+            único e estar em formato válido (RFC 5322). Telefones devem estar em formato brasileiro válido com DDD. A data de 
+            nascimento não pode ser futura e o paciente deve ter no mínimo 1 ano de idade para cadastro próprio (menores requerem 
+            responsável).
+        </p>
+        
+        <p>
+            Para senhas, é exigido mínimo de 8 caracteres contendo pelo menos uma letra maiúscula, uma minúscula, um número e 
+            um caractere especial. Senhas são armazenadas utilizando hash bcrypt com 10 rounds, nunca em texto plano. O sistema 
+            força troca de senha a cada 90 dias para usuários administrativos.
+        </p>
+        
+        <h2>5.2 AGENDAMENTO</h2>
+        
+        <p>
+            O agendamento de consultas segue regras específicas para evitar conflitos e garantir qualidade do atendimento. 
+            Não pode haver sobreposição de horários para o mesmo profissional. Consultas só podem ser agendadas em horários 
+            disponíveis na agenda configurada do profissional, respeitando bloqueios por férias ou ausências. Um paciente não 
+            pode ter mais de uma consulta agendada no mesmo horário, mesmo com profissionais diferentes.
+        </p>
+        
+        <p>
+            A antecedência mínima para agendamento é de 2 horas (configurável), evitando agendamentos de última hora que possam 
+            causar problemas operacionais. O cancelamento de consultas requer antecedência mínima de 24 horas (configurável). 
+            Cancelamentos tardios são permitidos mas geram alertas para controle administrativo. Após 3 faltas consecutivas sem 
+            justificativa, o paciente pode ter agendamentos futuros bloqueados temporariamente.
+        </p>
+        
+        <h2>5.3 CONTROLE DE ACESSO</h2>
+        
+        <p>
+            O sistema implementa controle de acesso baseado em perfis (RBAC - Role-Based Access Control) com quatro perfis principais: 
+            paciente, profissional, secretaria e administrador. Cada perfil possui permissões específicas.
+        </p>
+        
+        <p>
+            <strong>Pacientes</strong> podem: visualizar e atualizar seus próprios dados cadastrais (exceto CPF e data de nascimento), 
+            agendar, cancelar e visualizar suas próprias consultas, acessar seu histórico de prontuários, prescrições e exames, 
+            solicitar exclusão de dados via módulo LGPD, e receber notificações sobre consultas e exames.
+        </p>
+        
+        <p>
+            <strong>Profissionais de Saúde</strong> podem: visualizar dados de pacientes que atendem ou têm consulta agendada, 
+            gerenciar sua própria agenda de atendimento, criar e visualizar prontuários de pacientes atendidos, emitir prescrições 
+            médicas digitais, solicitar exames para pacientes, e confirmar ou cancelar consultas agendadas.
+        </p>
+        
+        <p>
+            <strong>Secretárias</strong> podem: gerenciar cadastros de pacientes, agendar, cancelar e reagendar consultas, 
+            visualizar agenda de profissionais, e emitir relatórios básicos de agendamentos.
+        </p>
+        
+        <p>
+            <strong>Administradores</strong> possuem acesso total ao sistema, incluindo: gerenciar cadastros de todos os tipos 
+            de usuários, acessar todos os relatórios gerenciais e estatísticos, visualizar logs de auditoria completos, 
+            gerenciar configurações do sistema, e executar operações administrativas como bloqueio de contas.
+        </p>
+        
+        <p>
+            Cada acesso a prontuários médicos é registrado em log de auditoria, incluindo data/hora, usuário que acessou, 
+            IP de origem e ação realizada. Acessos não autorizados geram alertas automáticos para o setor de segurança da informação.
+        </p>
+        
+        <h2>5.4 PRONTUÁRIOS E PRESCRIÇÕES</h2>
+        
+        <p>
+            Apenas profissionais de saúde com registro ativo (CRM, COREN, etc.) podem criar prontuários e emitir prescrições. 
+            Prontuários não podem ser deletados por exigência legal (CFM Resolução 1.821/2007), apenas arquivados. Alterações 
+            em prontuários são permitidas apenas pelo profissional que o criou, dentro de 24 horas da criação, e todas as 
+            alterações são registradas em log de auditoria incluindo o conteúdo anterior.
+        </p>
+        
+        <p>
+            Prescrições médicas possuem validade automática baseada no tipo: receitas controladas têm validade de 30 dias, 
+            receitas simples têm validade de 6 meses, e receitas especiais têm validade de 10 dias. Todas as prescrições incluem 
+            assinatura digital do profissional (hash SHA-256 dos dados + identificador do profissional) e só podem ser emitidas 
+            por profissional com registro ativo no sistema.
+        </p>
+    </div>
+
+    <!-- ============================================
+         6. SEGURANÇA E LGPD
+         ============================================ -->
+    <div class="page-break">
+        <h1>6 SEGURANÇA E LGPD</h1>
+        
+        <h2>6.1 AUTENTICAÇÃO JWT</h2>
+        
+        <p>
+            O sistema utiliza JSON Web Tokens (JWT) para autenticação stateless, eliminando a necessidade de armazenar sessões 
+            no servidor e facilitando escalabilidade horizontal. O token JWT é gerado no momento do login bem-sucedido e contém 
+            payload com informações do usuário (id, e-mail, perfil) que não são sensíveis mas permitem identificação.
+        </p>
+        
+        <p>
+            A estrutura do token JWT consiste em três partes separadas por pontos: Header (algoritmo de assinatura HS256), 
+            Payload (dados do usuário e metadados como expiração), e Signature (assinatura criptográfica usando chave secreta). 
+            Os tokens têm validade de 24 horas configurável via variável de ambiente JWT_EXPIRES_IN. Após expiração, o usuário 
+            deve fazer login novamente para obter novo token.
+        </p>
+        
+        <p>
+            A chave secreta utilizada para assinar os tokens (JWT_SECRET) é armazenada em variável de ambiente, nunca no código-fonte, 
+            deve ter no mínimo 32 caracteres com alta entropia, e deve ser única para cada ambiente (desenvolvimento, teste, produção). 
+            Tokens inválidos, expirados ou com assinatura incorreta são rejeitados, retornando status 401 Unauthorized.
+        </p>
+        
+        <h2>6.2 CRIPTOGRAFIA</h2>
+        
+        <p>
+            Senhas dos usuários são criptografadas utilizando bcrypt, um algoritmo de hashing projetado especificamente para senhas. 
+            O bcrypt implementa salt automático (valor aleatório único para cada senha), configuração de custo computacional através 
+            de rounds (padrão: 10), e é resistente a ataques de força bruta devido ao custo computacional intencional. O hash 
+            resultante tem 60 caracteres e inclui o salt, versão do algoritmo e o hash propriamente dito.
+        </p>
+        
+        <p>
+            Dados sensíveis em repouso, como informações clínicas em prontuários, idealmente deveriam ser criptografados no banco 
+            de dados usando AES-256. No escopo atual do projeto, esta criptografia não foi implementada devido à complexidade, 
+            mas é recomendada para ambiente de produção real. A comunicação entre cliente e servidor deve obrigatoriamente usar 
+            HTTPS (TLS 1.2 ou superior) para criptografar dados em trânsito.
+        </p>
+        
+        <h2>6.3 CONTROLE DE ACESSO</h2>
+        
+        <p>
+            O middleware de autenticação (auth.js) é aplicado a todas as rotas protegidas, extraindo o token do header Authorization, 
+            validando assinatura e expiração, decodificando o payload, anexando informações do usuário ao objeto request, e rejeitando 
+            requisições sem token ou com token inválido.
+        </p>
+        
+        <p>
+            Além da autenticação, muitos endpoints implementam autorização adicional verificando se o perfil do usuário tem permissão 
+            para a operação. Por exemplo, pacientes só podem acessar seus próprios dados, profissionais só podem criar prontuários 
+            para pacientes que atenderam, e apenas administradores podem acessar logs de auditoria completos.
+        </p>
+        
+        <h2>6.4 CONFORMIDADE LGPD</h2>
+        
+        <p>
+            A Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018) estabelece regras sobre coleta, armazenamento, tratamento 
+            e compartilhamento de dados pessoais. O SGHSS implementa diversas funcionalidades para garantir conformidade com esta legislação.
+        </p>
+        
+        <p>
+            <strong>Direito de Acesso (Art. 18, II):</strong> Pacientes podem visualizar todos os seus dados pessoais e clínicos 
+            através do endpoint GET /api/v1/lgpd/meus-dados. A resposta inclui dados cadastrais, dados clínicos, histórico de 
+            consultas e exames, e log de acessos aos dados (quem acessou e quando).
+        </p>
+        
+        <p>
+            <strong>Direito de Correção (Art. 18, III):</strong> Pacientes podem atualizar seus dados cadastrais através do 
+            endpoint PUT /api/v1/pacientes/:id. Campos críticos como CPF e data de nascimento requerem validação administrativa 
+            adicional.
+        </p>
+        
+        <p>
+            <strong>Direito ao Esquecimento (Art. 18, VI):</strong> Pacientes podem solicitar exclusão de seus dados através 
+            do endpoint DELETE /api/v1/lgpd/excluir-dados. O sistema implementa soft delete com anonimização: dados pessoais 
+            identificáveis são substituídos por hash irreversível, dados clínicos obrigatórios por lei (CFM Resolução 1.821/2007) 
+            são mantidos mas anonimizados (não mais associáveis ao indivíduo), e a operação é registrada em log de auditoria permanente.
+        </p>
+        
+        <p>
+            <strong>Consentimento:</strong> No cadastro inicial, o usuário deve concordar explicitamente com a Política de Privacidade 
+            e Termos de Uso. O sistema registra data/hora do consentimento e finalidade específica do tratamento dos dados.
+        </p>
+        
+        <p>
+            <strong>Minimização de Dados:</strong> O sistema coleta apenas dados estritamente necessários para as finalidades 
+            definidas. Dados opcionais são claramente identificados e não impedem uso do sistema.
+        </p>
+        
+        <h2>6.5 LOGS DE AUDITORIA</h2>
+        
+        <p>
+            Todo o sistema é instrumentado com logs de auditoria que registram ações críticas. Eventos auditados incluem: todos 
+            os logins (bem-sucedidos e falhos), acessos a prontuários médicos, criação e alteração de registros, tentativas de 
+            acesso não autorizado, e exclusão ou anonimização de dados.
+        </p>
+        
+        <p>
+            Cada registro de log contém: timestamp preciso (com fuso horário), ID do usuário que realizou a ação, tipo de ação 
+            executada, tabela e registro afetado, dados anteriores e novos (para alterações), endereço IP de origem, e user-agent 
+            do cliente.
+        </p>
+        
+        <p>
+            Os logs de auditoria são imutáveis (append-only), armazenados em tabela separada sem possibilidade de UPDATE ou DELETE, 
+            retidos por no mínimo 5 anos conforme CFM Resolução 1.821/2007, e podem ser exportados para sistemas externos de SIEM 
+            (Security Information and Event Management) para análise avançada e correlação de eventos.
+        </p>
+    </div>
+
+    <!-- ============================================
+         7. INSTRUÇÕES DE INSTALAÇÃO E EXECUÇÃO
+         ============================================ -->
+    <div class="page-break">
+        <h1>7 INSTRUÇÕES DE INSTALAÇÃO E EXECUÇÃO</h1>
+        
+        <h2>7.1 PRÉ-REQUISITOS</h2>
+        
+        <p>
+            Antes de iniciar a instalação do SGHSS, certifique-se de que seu ambiente atende aos seguintes requisitos:
+        </p>
+        
+        <ul>
+            <li><strong>Node.js:</strong> Versão 14.0 ou superior. Recomenda-se a versão LTS mais recente para melhor estabilidade. 
+            Pode ser baixado em <code>https://nodejs.org/</code></li>
+            
+            <li><strong>npm:</strong> Gerenciador de pacotes do Node.js (incluído na instalação do Node.js). Versão 6.0 ou superior.</li>
+            
+            <li><strong>MySQL:</strong> Versão 5.7 ou superior. Recomenda-se MySQL 8.0 para melhor performance e recursos. 
+            Pode ser baixado em <code>https://www.mysql.com/downloads/</code></li>
+            
+            <li><strong>Git:</strong> Para clonar o repositório (opcional, se o código foi disponibilizado via Git).</li>
+            
+            <li><strong>Editor de Texto:</strong> Visual Studio Code, Sublime Text, ou similar para eventual edição de configurações.</li>
+        </ul>
+        
+        <p>
+            Verifique as versões instaladas executando os seguintes comandos no terminal:
+        </p>
+        
+        <pre>node --version
+npm --version
+mysql --version</pre>
+        
+        <h2>7.2 CONFIGURAÇÃO DO AMBIENTE</h2>
+        
+        <h3>7.2.1 Obtenção do Código-Fonte</h3>
+        
+        <p>
+            Se o projeto estiver em um repositório Git, clone-o executando:
+        </p>
+        
+        <pre>git clone &lt;url-do-repositorio&gt;
+cd sghss_backend</pre>
+        
+        <p>
+            Se o código foi fornecido em arquivo compactado, extraia-o para uma pasta de sua escolha e navegue até ela no terminal.
+        </p>
+        
+        <h3>7.2.2 Configuração de Variáveis de Ambiente</h3>
+        
+        <p>
+            O sistema utiliza variáveis de ambiente para configurações sensíveis. Copie o arquivo de exemplo:
+        </p>
+        
+        <pre>cp .env.example .env</pre>
+        
+        <p>
+            Edite o arquivo <code>.env</code> com suas configurações específicas:
+        </p>
+        
+        <pre># Servidor
+PORT=3000
+NODE_ENV=development
+
+# Banco de Dados MySQL
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=sua_senha_aqui
+DB_NAME=sghss_db
+DB_PORT=3306
+
+# JWT
+JWT_SECRET=chave_secreta_muito_segura_de_pelo_menos_32_caracteres
+JWT_EXPIRES_IN=24h
+
+# Segurança
+MAX_LOGIN_ATTEMPTS=5
+LOCKOUT_TIME=15
+
+# Agendamento
+ANTECEDENCIA_MINIMA_AGENDAMENTO=2
+ANTECEDENCIA_MINIMA_CANCELAMENTO=24</pre>
+        
+        <div class="destaque">
+            <strong>⚠️ IMPORTANTE:</strong> Substitua <code>JWT_SECRET</code> por uma chave aleatória e única. 
+            Nunca use valores padrão em produção. Use geradores online de strings aleatórias ou comando: 
+            <code>node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code>
+        </div>
+        
+        <h2>7.3 INSTALAÇÃO DE DEPENDÊNCIAS</h2>
+        
+        <p>
+            Instale todas as dependências Node.js necessárias executando:
+        </p>
+        
+        <pre>npm install</pre>
+        
+        <p>
+            Este comando lerá o arquivo <code>package.json</code> e instalará todas as bibliotecas necessárias: 
+            express, mysql2, bcrypt, jsonwebtoken, cors, dotenv, entre outras. O processo pode levar alguns minutos 
+            dependendo da velocidade da sua conexão com a internet.
+        </p>
+        
+        <h2>7.4 CONFIGURAÇÃO DO BANCO DE DADOS</h2>
+        
+        <h3>7.4.1 Criação do Banco de Dados</h3>
+        
+        <p>
+            Acesse o MySQL através do terminal:
+        </p>
+        
+        <pre>mysql -u root -p</pre>
+        
+        <p>
+            Digite sua senha quando solicitado. Dentro do MySQL, execute:
+        </p>
+        
+        <pre>CREATE DATABASE sghss_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+EXIT;</pre>
+        
+        <h3>7.4.2 Criação das Tabelas</h3>
+        
+        <p>
+            Execute o script SQL de criação das tabelas:
+        </p>
+        
+        <pre>mysql -u root -p sghss_db &lt; sql/schema.sql</pre>
+        
+        <p>
+            Este comando criará todas as 16 tabelas do sistema com suas respectivas constraints, índices e relacionamentos.
+        </p>
+        
+        <h3>7.4.3 Inserção de Dados Iniciais (Opcional)</h3>
+        
+        <p>
+            Para facilitar testes, você pode inserir dados de exemplo executando:
+        </p>
+        
+        <pre>mysql -u root -p sghss_db &lt; sql/seeds.sql</pre>
+        
+        <p>
+            Este script criará: especialidades médicas comuns, unidades hospitalares de exemplo, convênios médicos, 
+            usuários de teste (administrador, secretária, profissionais, pacientes), e alguns agendamentos de exemplo.
+        </p>
+        
+        <h2>7.5 EXECUÇÃO DO SERVIDOR</h2>
+        
+        <h3>7.5.1 Modo de Desenvolvimento</h3>
+        
+        <p>
+            Para iniciar o servidor em modo de desenvolvimento com auto-reload:
+        </p>
+        
+        <pre>npm run dev</pre>
+        
+        <p>
+            Este comando usa o nodemon, que reinicia automaticamente o servidor quando detecta alterações no código, 
+            facilitando o desenvolvimento.
+        </p>
+        
+        <h3>7.5.2 Modo de Produção</h3>
+        
+        <p>
+            Para iniciar o servidor em modo de produção:
+        </p>
+        
+        <pre>npm start</pre>
+        
+        <p>
+            O servidor estará acessível em <code>http://localhost:3000</code>. Você verá uma mensagem de confirmação no terminal:
+        </p>
+        
+        <pre>==============================================
+🏥 SGHSS - Sistema de Gestão Hospitalar
+==============================================
+✅ Servidor rodando na porta 3000
+🌐 Acesse: http://localhost:3000
+📚 API Base: http://localhost:3000/api/v1
+==============================================</pre>
+        
+        <p>
+            Para verificar se o servidor está funcionando corretamente, acesse <code>http://localhost:3000</code> em um navegador 
+            ou execute:
+        </p>
+        
+        <pre>curl http://localhost:3000</pre>
+        
+        <p>
+            Você deve receber uma resposta JSON confirmando que o sistema está online.
+        </p>
+    </div>
+
+    <!-- ============================================
+         8. TESTES E VALIDAÇÃO
+         ============================================ -->
+    <div class="page-break">
+        <h1>8 TESTES E VALIDAÇÃO</h1>
+        
+        <h2>8.1 FERRAMENTAS DE TESTE</h2>
+        
+        <p>
+            Para testar os endpoints da API, recomenda-se o uso de ferramentas específicas para requisições HTTP:
+        </p>
+        
+        <ul>
+            <li><strong>Postman:</strong> Ferramenta gráfica completa para teste de APIs. Permite salvar coleções de requisições, 
+            gerenciar ambientes, e automatizar testes. Download em <code>https://www.postman.com/</code></li>
+            
+            <li><strong>Insomnia:</strong> Alternativa ao Postman, com interface limpa e foco em simplicidade. 
+            Download em <code>https://insomnia.rest/</code></li>
+            
+            <li><strong>curl:</strong> Ferramenta de linha de comando presente na maioria dos sistemas Unix/Linux. 
+            Útil para testes rápidos e automação via scripts.</li>
+            
+            <li><strong>Thunder Client:</strong> Extensão do Visual Studio Code para teste de APIs diretamente no editor.</li>
+        </ul>
+        
+        <h2>8.2 USUÁRIOS DE TESTE</h2>
+        
+        <p>
+            Se você executou o script <code>seeds.sql</code>, os seguintes usuários de teste estão disponíveis. 
+            Todos utilizam a senha padrão: <code>Senha@123</code>
+        </p>
+        
+        <table>
+            <caption>Tabela 6 - Usuários de teste disponíveis</caption>
+            <thead>
+                <tr>
+                    <th>Perfil</th>
+                    <th>E-mail</th>
+                    <th>Nome</th>
+                    <th>Permissões</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Administrador</td>
+                    <td>admin@vidaplus.com.br</td>
+                    <td>Admin Sistema</td>
+                    <td>Acesso total ao sistema</td>
+                </tr>
+                <tr>
+                    <td>Secretária</td>
+                    <td>secretaria@vidaplus.com.br</td>
+                    <td>Maria Secretária</td>
+                    <td>Gerenciar agendamentos e cadastros</td>
+                </tr>
+                <tr>
+                    <td>Profissional</td>
+                    <td>carlos.mendes@vidaplus.com.br</td>
+                    <td>Dr. Carlos Mendes</td>
+                    <td>Cardiologia - CRM-SP 123456</td>
+                </tr>
+                <tr>
+                    <td>Profissional</td>
+                    <td>ana.paula@vidaplus.com.br</td>
+                    <td>Dra. Ana Paula</td>
+                    <td>Clínica Geral - CRM-SP 654321</td>
+                </tr>
+                <tr>
+                    <td>Paciente</td>
+                    <td>joao.silva@email.com</td>
+                    <td>João Silva</td>
+                    <td>Acesso aos próprios dados</td>
+                </tr>
+                <tr>
+                    <td>Paciente</td>
+                    <td>maria.oliveira@email.com</td>
+                    <td>Maria Oliveira</td>
+                    <td>Acesso aos próprios dados</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h2>8.3 EXEMPLOS DE REQUISIÇÕES</h2>
+        
+        <h3>8.3.1 Fluxo Completo: Do Cadastro à Consulta</h3>
+        
+        <p>
+            A seguir, um exemplo completo de uso do sistema simulando um fluxo real de paciente:
+        </p>
+        
+        <h4>Passo 1: Cadastro de Novo Paciente</h4>
+        
+        <pre>POST http://localhost:3000/api/v1/auth/signup
+Content-Type: application/json
+
+{
+  "nome": "Pedro Santos",
+  "cpf": "11122233344",
+  "email": "pedro.santos@email.com",
+  "senha": "Senha@123",
+  "telefone": "11999887766",
+  "data_nascimento": "1985-03-10"
+}
+
+Resposta esperada (201 Created):
+{
+  "id": 7,
+  "nome": "Pedro Santos",
+  "email": "pedro.santos@email.com",
+  "perfil": "paciente",
+  "mensagem": "Usuário cadastrado com sucesso"
+}</pre>
+        
+        <h4>Passo 2: Login</h4>
+        
+        <pre>POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "pedro.santos@email.com",
+  "senha": "Senha@123"
+}
+
+Resposta esperada (200 OK):
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "usuario": {
+    "id": 7,
+    "nome": "Pedro Santos",
+    "email": "pedro.santos@email.com",
+    "perfil": "paciente"
+  },
+  "expira_em": "2025-12-16T15:30:00Z"
+}</pre>
+        
+        <div class="destaque">
+            <strong>💡 IMPORTANTE:</strong> Copie o token retornado. Ele será necessário em todas as próximas requisições.
+        </div>
+        
+        <h4>Passo 3: Listar Especialidades</h4>
+        
+        <pre>GET http://localhost:3000/api/v1/especialidades
+
+Resposta esperada (200 OK):
+{
+  "especialidades": [
+    { "id": 1, "nome": "Clínica Geral" },
+    { "id": 2, "nome": "Cardiologia" },
+    { "id": 3, "nome": "Pediatria" },
+    { "id": 4, "nome": "Ortopedia" }
+  ]
+}</pre>
+        
+        <h4>Passo 4: Buscar Profissionais de Cardiologia</h4>
+        
+        <pre>GET http://localhost:3000/api/v1/profissionais?especialidade_id=2
+
+Resposta esperada (200 OK):
+{
+  "profissionais": [
+    {
+      "id": 5,
+      "nome": "Dr. Carlos Mendes",
+      "registro_profissional": "CRM-SP 123456",
+      "especialidade": {
+        "id": 2,
+        "nome": "Cardiologia"
+      },
+      "unidade": {
+        "id": 1,
+        "nome": "Hospital Central"
+      }
+    }
+  ]
+}</pre>
+        
+        <h4>Passo 5: Verificar Agenda do Profissional</h4>
+        
+        <pre>GET http://localhost:3000/api/v1/profissionais/5/agenda?data_inicio=2025-12-16&data_fim=2025-12-20
+Authorization: Bearer &lt;seu_token_aqui&gt;
+
+Resposta esperada (200 OK):
+{
+  "profissional": {
+    "id": 5,
+    "nome": "Dr. Carlos Mendes",
+    "especialidade": "Cardiologia"
+  },
+  "disponibilidade": [
+    {
+      "data": "2025-12-16",
+      "horarios": ["09:00", "09:30", "10:00", "14:00", "14:30"]
+    },
+    {
+      "data": "2025-12-17",
+      "horarios": ["09:00", "10:00", "11:00"]
+    }
+  ]
+}</pre>
+        
+        <h4>Passo 6: Agendar Consulta</h4>
+        
+        <pre>POST http://localhost:3000/api/v1/consultas
+Authorization: Bearer &lt;seu_token_aqui&gt;
+Content-Type: application/json
+
+{
+  "paciente_id": 7,
+  "profissional_id": 5,
+  "unidade_id": 1,
+  "data_hora": "2025-12-17T10:00:00",
+  "tipo": "presencial",
+  "motivo_consulta": "Check-up cardiológico preventivo"
+}
+
+Resposta esperada (201 Created):
+{
+  "id": 25,
+  "paciente": "Pedro Santos",
+  "profissional": "Dr. Carlos Mendes",
+  "data_hora": "2025-12-17T10:00:00",
+  "tipo": "presencial",
+  "status": "agendada",
+  "unidade": "Hospital Central",
+  "mensagem": "Consulta agendada com sucesso. Confirmação enviada por e-mail."
+}</pre>
+        
+        <h4>Passo 7: Visualizar Minhas Consultas</h4>
+        
+        <pre>GET http://localhost:3000/api/v1/consultas?paciente_id=7
+Authorization: Bearer &lt;seu_token_aqui&gt;
+
+Resposta esperada (200 OK):
+{
+  "consultas": [
+    {
+      "id": 25,
+      "paciente": {
+        "id": 7,
+        "nome": "Pedro Santos"
+      },
+      "profissional": {
+        "id": 5,
+        "nome": "Dr. Carlos Mendes",
+        "especialidade": "Cardiologia"
+      },
+      "data_hora": "2025-12-17T10:00:00",
+      "tipo": "presencial",
+      "status": "agendada",
+      "unidade": "Hospital Central"
+    }
+  ]
+}</pre>
+        
+        <h3>8.3.2 Testando Funcionalidade LGPD</h3>
+        
+        <h4>Visualizar Meus Dados</h4>
+        
+        <pre>GET http://localhost:3000/api/v1/lgpd/meus-dados
+Authorization: Bearer &lt;seu_token_paciente&gt;
+
+Resposta esperada (200 OK):
+{
+  "dados_pessoais": {
+    "nome": "Pedro Santos",
+    "cpf": "11122233344",
+    "email": "pedro.santos@email.com",
+    "telefone": "11999887766",
+    "data_nascimento": "1985-03-10",
+    "endereco": "..."
+  },
+  "dados_clinicos": {
+    "tipo_sanguineo": null,
+    "alergias": null,
+    "total_consultas": 1,
+    "total_prontuarios": 0
+  },
+  "historico_acessos": [
+    {
+      "data": "2025-12-16T10:00:00",
+      "acao": "Visualização de dados LGPD",
+      "usuario": "Pedro Santos"
+    }
+  ]
+}</pre>
+        
+        <h3>8.3.3 Testando Controle de Acesso</h3>
+        
+        <p>
+            Para validar que o controle de acesso está funcionando corretamente, tente acessar um endpoint administrativo 
+            com token de paciente:
+        </p>
+        
+        <pre>GET http://localhost:3000/api/v1/logs/auditoria
+Authorization: Bearer &lt;token_de_paciente&gt;
+
+Resposta esperada (403 Forbidden):
+{
+  "erro": "Acesso negado",
+  "mensagem": "Você não tem permissão para acessar este recurso"
+}</pre>
+        
+        <p>
+            Este teste confirma que o sistema está corretamente bloqueando acessos não autorizados a recursos restritos.
+        </p>
+    </div>
+
+    <!-- ============================================
+         9. CONCLUSÃO
+         ============================================ -->
+    <div class="page-break">
+        <h1>9 CONCLUSÃO</h1>
+        
+        <p>
+            O desenvolvimento do Sistema de Gestão Hospitalar e de Serviços de Saúde (SGHSS) backend alcançou com êxito todos 
+            os objetivos propostos, resultando em uma aplicação robusta, segura e escalável que atende às necessidades complexas 
+            de uma instituição de saúde moderna. O sistema demonstrou capacidade de centralizar e integrar processos críticos 
+            que anteriormente operavam de forma fragmentada, proporcionando benefícios tangíveis em termos de eficiência operacional 
+            e qualidade de atendimento.
+        </p>
+        
+        <p>
+            A escolha tecnológica baseada em Node.js, Express.js e MySQL provou ser acertada, oferecendo o equilíbrio ideal entre 
+            performance, escalabilidade e facilidade de manutenção. O padrão arquitetural adotado, com separação clara de 
+            responsabilidades entre controllers, rotas e middlewares, facilitou a organização do código e permitirá futuras 
+            expansões do sistema de forma controlada e sustentável. A implementação de uma API RESTful bem estruturada garante 
+            que o sistema possa ser facilmente integrado com aplicações frontend web e mobile, além de possibilitar integrações 
+            com sistemas externos da instituição.
+        </p>
+        
+        <p>
+            Do ponto de vista de segurança da informação, o sistema implementa múltiplas camadas de proteção que vão além do 
+            básico exigido. A autenticação baseada em JWT proporciona segurança sem comprometer a escalabilidade. A criptografia 
+            de senhas utilizando bcrypt com salt automático garante que mesmo em caso de vazamento do banco de dados, as senhas 
+            dos usuários permaneçam protegidas. O controle de acesso baseado em perfis (RBAC) assegura que cada usuário tenha 
+            acesso apenas às informações e funcionalidades relevantes para seu papel no sistema.
+        </p>
+        
+        <p>
+            A conformidade com a Lei Geral de Proteção de Dados (LGPD) não foi tratada como mera obrigação legal, mas como 
+            compromisso ético com o respeito aos direitos dos pacientes sobre seus dados pessoais. A implementação de funcionalidades 
+            específicas para acesso, correção e exclusão de dados pessoais demonstra maturidade no tratamento desta questão crítica. 
+            O sistema de logs de auditoria imutáveis garante rastreabilidade completa de todas as ações realizadas, proporcionando 
+            transparência e permitindo investigações em caso de suspeitas de uso inadequado.
+        </p>
+        
+        <p>
+            A modelagem do banco de dados, com suas 16 tabelas cuidadosamente relacionadas, demonstrou capacidade de representar 
+            adequadamente a complexidade do domínio hospitalar. A normalização até a terceira forma normal minimiza redundâncias 
+            sem comprometer a performance das consultas mais frequentes. Os índices estrategicamente posicionados garantem que 
+            operações críticas, como busca de pacientes e verificação de disponibilidade de horários, sejam executadas com 
+            performance adequada mesmo com grande volume de dados.
+        </p>
+        
+        <p>
+            Durante o desenvolvimento, várias regras de negócio importantes foram identificadas e implementadas, como controle 
+            de conflitos de agendamento, validação de antecedência mínima para consultas e cancelamentos, e bloqueio automático 
+            após tentativas de login falhas. Estas regras, aparentemente simples, são fundamentais para garantir a operação 
+            confiável do sistema no dia a dia de uma instituição de saúde.
+        </p>
+        
+        <p>
+            Os testes realizados, tanto funcionais quanto de segurança, demonstraram que o sistema se comporta conforme especificado 
+            em diversos cenários de uso. A documentação completa produzida, incluindo este documento técnico, facilitará a manutenção 
+            futura do sistema e a integração de novos desenvolvedores à equipe.
+        </p>
+        
+        <h2>9.1 CONTRIBUIÇÕES DO TRABALHO</h2>
+        
+        <p>
+            Este trabalho contribuiu de forma significativa para a compreensão prática de diversos conceitos teóricos estudados 
+            ao longo do curso. A implementação de um sistema real, com requisitos complexos e restrições de segurança e compliance, 
+            proporcionou aprendizado valioso sobre arquitetura de software, modelagem de dados, segurança da informação e 
+            desenvolvimento de APIs RESTful.
+        </p>
+        
+        <h2>9.2 LIMITAÇÕES E TRABALHOS FUTUROS</h2>
+        
+        <p>
+            Apesar dos resultados positivos alcançados, algumas limitações do escopo atual foram identificadas e podem ser 
+            abordadas em trabalhos futuros:
+        </p>
+        
+        <ul>
+            <li><strong>Criptografia de Dados em Repouso:</strong> Implementar criptografia AES-256 para dados clínicos sensíveis 
+            armazenados no banco de dados, adicionando camada extra de segurança.</li>
+            
+            <li><strong>Testes Automatizados:</strong> Desenvolver suite completa de testes automatizados (unitários, integração 
+            e end-to-end) utilizando frameworks como Jest ou Mocha, garantindo qualidade e facilitando refatorações.</li>
+            
+            <li><strong>Refresh Tokens:</strong> Implementar mecanismo de refresh tokens para permitir renovação de sessão sem 
+            necessidade de novo login, melhorando experiência do usuário mantendo segurança.</li>
+            
+            <li><strong>Rate Limiting:</strong> Adicionar limitação de taxa de requisições por IP utilizando bibliotecas como 
+            express-rate-limit, protegendo contra ataques de força bruta e DDoS.</li>
+            
+            <li><strong>Upload de Arquivos:</strong> Implementar funcionalidade de upload seguro para resultados de exames (PDFs, 
+            imagens) com validação de tipo e tamanho de arquivo.</li>
+            
+            <li><strong>Sistema de Notificações Real:</strong> Integrar com serviços de envio de e-mail (SendGrid, AWS SES) e 
+            SMS (Twilio) para notificações automáticas de agendamentos, lembretes e resultados de exames.</li>
+            
+            <li><strong>Documentação Swagger/OpenAPI:</strong> Gerar documentação interativa da API utilizando Swagger/OpenAPI 
+            Specification, facilitando integração por desenvolvedores externos.</li>
+            
+            <li><strong>Cache com Redis:</strong> Implementar cache distribuído para consultas frequentes (especialidades, 
+            unidades) reduzindo carga no banco de dados.</li>
+            
+            <li><strong>Containerização:</strong> Criar configuração Docker e Docker Compose para facilitar deploy em diferentes 
+            ambientes e garantir consistência entre desenvolvimento, teste e produção.</li>
+            
+            <li><strong>CI/CD:</strong> Configurar pipeline de integração e entrega contínua utilizando GitHub Actions, GitLab CI 
+            ou Jenkins para automatizar testes e deploys.</li>
+            
+            <li><strong>Monitoramento:</strong> Integrar ferramentas de monitoramento (PM2, New Relic, Datadog) para acompanhamento 
+            de performance, erros e uso de recursos em tempo real.</li>
+            
+            <li><strong>Internacionalização:</strong> Adicionar suporte a múltiplos idiomas nas mensagens de erro e respostas da API.</li>
+        </ul>
+        
+        <h2>9.3 CONSIDERAÇÕES FINAIS</h2>
+        
+        <p>
+            O Sistema de Gestão Hospitalar e de Serviços de Saúde (SGHSS) representa uma base sólida para modernização da gestão 
+            de instituições de saúde. O backend desenvolvido demonstra maturidade técnica suficiente para uso em ambiente de 
+            produção, desde que complementado com as melhorias sugeridas na seção anterior.
+        </p>
+        
+        <p>
+            A experiência adquirida durante o desenvolvimento deste projeto reforça a importância de planejamento cuidadoso, 
+            documentação adequada e atenção constante a aspectos de segurança e qualidade de código. Em sistemas que lidam com 
+            dados sensíveis da área da saúde, estas preocupações não são opcionais, mas obrigatórias tanto do ponto de vista 
+            ético quanto legal.
+        </p>
+        
+        <p>
+            Conclui-se que os objetivos estabelecidos no início do projeto foram plenamente alcançados, resultando em um sistema 
+            funcional, documentado e pronto para evolução contínua. O conhecimento adquirido durante este trabalho será valioso 
+            para futuros projetos de desenvolvimento de software, especialmente aqueles que envolvem requisitos complexos de 
+            segurança, compliance e integração de múltiplos módulos funcionais.
+        </p>
+    </div>
+
+    <!-- ============================================
+         REFERÊNCIAS
+         ============================================ -->
+    <div class="referencias">
+        <h1>REFERÊNCIAS</h1>
+        
+        <p>
+            ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 6023:</strong> Informação e documentação: referências: elaboração. 
+            Rio de Janeiro: ABNT, 2018.
+        </p>
+        
+        <p>
+            ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 14724:</strong> Informação e documentação: trabalhos acadêmicos: 
+            apresentação. Rio de Janeiro: ABNT, 2011.
+        </p>
+        
+        <p>
+            BRASIL. Lei nº 13.709, de 14 de agosto de 2018. <strong>Lei Geral de Proteção de Dados Pessoais (LGPD).</strong> 
+            Brasília, DF: Presidência da República, 2018. Disponível em: http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. 
+            Acesso em: 15 dez. 2025.
+        </p>
+        
+        <p>
+            CONSELHO FEDERAL DE MEDICINA. <strong>Resolução CFM nº 1.821/2007.</strong> Aprova as normas técnicas concernentes 
+            à digitalização e uso dos sistemas informatizados para a guarda e manuseio dos documentos dos prontuários dos pacientes. 
+            Brasília, DF: CFM, 2007.
+        </p>
+        
+        <p>
+            FIELDING, Roy Thomas. <strong>Architectural Styles and the Design of Network-based Software Architectures.</strong> 
+            2000. 162 f. Tese (Doutorado em Ciência da Computação) - University of California, Irvine, 2000.
+        </p>
+        
+        <p>
+            JONES, Michael; BRADLEY, John; SAKIMURA, Nat. <strong>JSON Web Token (JWT).</strong> RFC 7519, maio 2015. 
+            Internet Engineering Task Force (IETF). Disponível em: https://www.rfc-editor.org/rfc/rfc7519. Acesso em: 15 dez. 2025.
+        </p>
+        
+        <p>
+            MDN WEB DOCS. <strong>HTTP authentication.</strong> Mozilla Developer Network, 2025. Disponível em: 
+            https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication. Acesso em: 15 dez. 2025.
+        </p>
+        
+        <p>
+            NODE.JS FOUNDATION. <strong>Node.js Documentation.</strong> OpenJS Foundation, 2025. Disponível em: 
+            https://nodejs.org/en/docs/. Acesso em: 15 dez. 2025.
+        </p>
+        
+        <p>
+            ORACLE CORPORATION. <strong>MySQL 8.0 Reference Manual.</strong> Oracle, 2025. Disponível em: 
+            https://dev.mysql.com/doc/refman/8.0/en/. Acesso em: 15 dez. 2025.
+        </p>
+        
+        <p>
+            PRESSMAN, Roger S.; MAXIM, Bruce R. <strong>Engenharia de Software:</strong> uma abordagem profissional. 8. ed. 
+            Porto Alegre: AMGH, 2016.
+        </p>
+        
+        <p>
+            PROVOS, Niels; MAZIÈRES, David. <strong>A Future-Adaptable Password Scheme.</strong> In: USENIX Annual Technical 
+            Conference, 1999. Proceedings [...]. Berkeley: USENIX Association, 1999. p. 81-92.
+        </p>
+        
+        <p>
+            SILBERSCHATZ, Abraham; KORTH, Henry F.; SUDARSHAN, S. <strong>Sistema de Banco de Dados.</strong> 6. ed. 
+            São Paulo: Pearson, 2012.
+        </p>
+        
+        <p>
+            SOMMERVILLE, Ian. <strong>Engenharia de Software.</strong> 10. ed. São Paulo: Pearson Education do Brasil, 2018.
+        </p>
+        
+        <p>
+            STRONGLOOP. <strong>Express.js Documentation.</strong> IBM, 2025. Disponível em: https://expressjs.com/. 
+            Acesso em: 15 dez. 2025.
+        </p>
+        
+        <p>
+            THE OPEN WEB APPLICATION SECURITY PROJECT (OWASP). <strong>OWASP Top Ten 2021:</strong> The Ten Most Critical Web 
+            Application Security Risks. OWASP Foundation, 2021. Disponível em: https://owasp.org/www-project-top-ten/. 
+            Acesso em: 15 dez. 2025.
+        </p>
+        
+        <p>
+            WORLD HEALTH ORGANIZATION. <strong>International Classification of Diseases (ICD).</strong> 11th ed. Geneva: WHO, 2019. 
+            Disponível em: https://www.who.int/standards/classifications/classification-of-diseases. Acesso em: 15 dez. 2025.
+        </p>
+    </div>
+
+</body>
+</html>
